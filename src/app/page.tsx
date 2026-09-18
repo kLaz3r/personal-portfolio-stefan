@@ -851,10 +851,10 @@ const AboutSection = () => {
               delayChildren: 1,
             }}
             viewport={{ margin: "0px 0px 200px 0px" }}
-            className="relative w-[300px] h-[350px] md:w-[500px] md:h-[550px]"
+            className="relative w-[300px] h-[450px] md:w-[500px] md:h-[750px]"
           >
             <Image
-              src="/helo.jpg"
+              src="/portrait.webp"
               alt="Portrait of Stefan Nasturas"
               fill
               loading="lazy"
