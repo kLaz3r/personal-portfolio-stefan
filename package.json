@@ -3,13 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "tsx scripts/generate-graphics-data.ts",
-    "dev": "next dev --turbopack",
-    "prebuild": "tsx scripts/generate-graphics-data.ts",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "next lint",
-    "generate-graphics": "tsx scripts/generate-graphics-data.ts"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "generate-og": "node scripts/generate-og-image.mjs"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.1.1",
@@ -43,7 +42,7 @@
     "@types/node": "^25.5.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "eslint": "^10.1.0",
+    "eslint": "9.39.0",
     "eslint-config-next": "16.2.1",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.2.2",

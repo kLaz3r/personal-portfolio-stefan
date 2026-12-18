@@ -3,30 +3,45 @@
 import { useEffect, useState } from "react";
 
 const ScrollProgressBar = () => {
-    const [scroll, setScroll] = useState(0);
+  const [scroll, setScroll] = useState(0);
 
+  useEffect(() => {
     const onScroll = () => {
-        const Scrolled = document.documentElement.scrollTop;
-        const MaxHeight =
-            document.documentElement.scrollHeight -
-            document.documentElement.clientHeight;
-        const ScrollPercent = (Scrolled / MaxHeight) * 100;
-        setScroll(ScrollPercent);
+      const maxHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      if (maxHeight <= 0) {
+        setScroll(0);
+        return;
+      }
+      setScroll(
+        Math.min(
+          100,
+          Math.max(0, (document.documentElement.scrollTop / maxHeight) * 100),
+        ),
+      );
     };
 
-    useEffect(() => {
-        window.addEventListener("scroll", onScroll);
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
-    return (
-        <div className="fixed top-0 left-0 w-screen overflow-clip h-1 bg-[var(--background-tertiary)] z-[60]">
-            <div
-                className="h-full bg-[var(--brand-primary)]"
-                style={{ width: `${scroll}%` }}
-            ></div>
-        </div>
-    );
+  return (
+    <div
+      aria-hidden="true"
+      className="no-print pointer-events-none fixed left-0 top-0 z-[60] h-1 w-full overflow-clip bg-background-tertiary"
+    >
+      <div
+        className="h-full bg-brand-primary"
+        style={{ width: `${scroll}%` }}
+      />
+    </div>
+  );
 };
 
 export default ScrollProgressBar;

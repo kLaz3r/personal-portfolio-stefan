@@ -4,118 +4,49 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Modern personal portfolio website built with Next.js 16.2.1, TypeScript, and Tailwind CSS 4.2.2, featuring animated UI, project showcase, and automated photo gallery management.
+Job-application-focused full-stack developer portfolio for Stefan Nasturas. Built with Next.js 16.2.1 (App Router), TypeScript (strict), React 19, and Tailwind CSS 4.2.2. The site is content-led and statically generated: a single-page home, three static project case studies, and a printable HTML resume.
 
-## Development Commands
+## Commands
 
 ```bash
-# Install dependencies
-pnpm install
-
-# Start dev server with Turbopack (uses port 3000)
-pnpm run dev
-
-# Build production bundle
-pnpm run build
-
-# Start production server
-pnpm start
-
-# Run linting
-pnpm run lint
-
-# Generate graphics gallery data
-pnpm run generate-graphics
-
-# Photo gallery automation (requires Python + Pillow)
-pip install Pillow
-python generate-image-array.py
+pnpm install         # install dependencies
+pnpm dev             # dev server on http://localhost:3000 (webpack mode)
+pnpm build           # production build (webpack mode)
+pnpm start           # serve production build
+pnpm lint            # ESLint flat config (ESLint 9 pinned; ESLint 10 breaks plugin-react)
+pnpm typecheck       # tsc --noEmit
+pnpm generate-og     # regenerate public/og-image.png
 ```
 
-**Note**: Dev server runs on `http://localhost:3000` by default. `predev` and `prebuild` hooks automatically run the graphics data generation script.
+**Termux note:** Turbopack native bindings are unavailable on Android/Termux, so dev/build scripts use `--webpack`. Keep this flag in package.json scripts.
 
-## Project Structure
+## Structure
 
-- `src/app/` - Next.js App Router (pages, layouts, global CSS)
-- `src/app/business/` - Quote wizard for business card QR code
-- `src/components/` - React components (prefer relative imports `../data`, not `@/data`)
-- `src/components/ui/` - shadcn/ui components
-- `src/contexts/` - React contexts (ThemeContext, LanguageContext)
-- `src/data/` - Static data files (auto-generated photos.ts, manual projects.ts)
-- `public/images/` - Photo gallery source images
-- `public/mockups/` - Project showcase images
+- `src/app/` — App Router routes: `/` (home), `/projects/[slug]`, `/resume`, `sitemap.ts`, `robots.ts`, error/not-found, `globals.css`, `layout.tsx`. (No root `loading.tsx`: keeping it caused unknown project slugs to stream a 200 soft-404.)
+- `src/app/projects/[slug]/page.tsx` — generic static case-study template driven by typed data; `generateStaticParams` emits the three slugs and unknown slugs return a real 404 via `notFound()`.
+- `src/data/profile.ts` — profile, contact, skills, experience, education, `SITE_URL`.
+- `src/data/projects/` — `types.ts`, `forma.ts`, `nuvtra.ts`, `photoweave.ts`, `index.ts`.
+- `src/components/Navbar.tsx` (client island: mobile menu, theme toggle, scroll spy), `ScrollProgressBar.tsx` (client), `Footer.tsx` (server), `home/*` sections (server), `ProjectCard.tsx`, `CaseStudySectionView.tsx`, `Diagram.tsx`, `ProjectImage.tsx`, `ProjectNavigation.tsx`, `PrintButton.tsx` (client).
+- `src/contexts/ThemeContext.tsx` — dark/light theme via `useSyncExternalStore` + DOM class + localStorage.
+- `scripts/generate-og-image.mjs` — builds `public/og-image.png` using `next/og.js` + React.
+- `public/ss/` — project cover/screenshot assets; `public/images/`, `public/graphics-gallery/`, `public/mockups/` preserve old assets (not referenced by current pages).
+- Legacy routes `/business`, `/gallery`, `/graphics-gallery`, `/blog` redirect to `/` in `next.config.ts`.
 
-## Architecture Details
+## Architecture / conventions
 
-### Next.js Configuration
+- Home, resume, and case-study pages are **Server Components** (static). Only Navbar, ScrollProgressBar, ThemeProvider, error boundary, and PrintButton are client components. Do not add `"use client"` or the `motion` library to content pages.
+- Animations are CSS-only: `.reveal` uses scroll-driven `animation-timeline: view()` as progressive enhancement; hero entrance/scroll cue keyframes are disabled under `prefers-reduced-motion`. Content stays visible without JS.
+- Theme tokens: light/dark define `--brand-primary` (#fdb00a), `--brand-text` (contrast-safe amber for text: #8a5a00 light / #fdb00a dark), `--text-secondary`, `--background`, `--background-secondary`, `--background-tertiary`, `--surface`, `--surface-strong`. Buttons: `.btn-primary`, `.btn-outline`, `.btn-small`; cards: `.card-surface`; eyebrow: `.eyebrow`.
+- Font: Montserrat loaded via `next/font/google` with variable `--font-montserrat-next`; Tailwind `font-montserrat`/`font-sans` map to it.
+- Metadata: root layout uses `metadataBase = SITE_URL`; every page exports its own metadata with canonical; JSON-LD `Person` on home.
+- Case study content: never invent metrics, users, dates, or features. Facts must come from project repos or owner review; `OWNER_REVIEW.md` tracks open questions. Diagrams are HTML/CSS rendered from typed `Diagram` objects in `src/data/projects/types.ts`.
+- Outbound links use `target="_blank" rel="noopener noreferrer"` with visually hidden "(opens in a new tab)" text; images have meaningful alt or empty alt if decorative.
+- `next.config.ts` includes redirects, security headers, image cache headers, and `allowedDevOrigins: ["192.168.3.9"]`.
 
-- App Router with TypeScript strict mode
-- Path alias: `@/*` maps to `./src/*`
-- Image optimization disabled (see `next.config.ts`)
-- Custom allowed dev origin: `192.168.3.9`
-- Security headers configured for all routes
+## Key facts / source-of-truth
 
-### Styling System
-
-- Tailwind CSS 4.2.2 with `@theme inline` blocks
-- CSS variables: `--brand-primary`, `--text-secondary`, `--background-secondary`, `--background-tertiary`
-- Font: Montserrat (loaded via next/font in layout.tsx)
-- shadcn/ui with `radix-maia` style and `hugeicons` icon library
-
-### Animation Patterns
-
-Uses `motion` library (NOT framer-motion):
-
-- Spring transitions with `anticipate` or `easeInOut` easing
-- `whileInView` for scroll-triggered animations
-- `viewport={{ once: false }}` for re-triggering on scroll
-- `active:scale-90` for button press feedback
-
-### Component Conventions
-
-- Arrow function components: `export const Component = (): JSX.Element =>`
-- Props: `type Props = { ... }` pattern
-- Image optimization: `quality={75}`, `loading="lazy"`, `placeholder="blur"` with base64
-
-### Data Generation
-
-**Photo Gallery** (`src/data/photos.ts`):
-
-- Auto-generated by `generate-image-array.py`
-- Scans `public/images/` → calculates aspect ratios
-- Run after adding/removing images
-
-**Graphics Gallery** (`src/data/graphics-projects.ts`):
-
-- Auto-generated by `scripts/generate-graphics-data.ts`
-- Scans `public/mockup_graphics/` directories
-- Runs automatically before `dev` and `build`
-
-## Business Page (/business)
-
-Multi-step quote wizard for business card QR codes. Flow:
-
-```
-Landing → Service Select → Questions (6 per branch) → Summary → WhatsApp
-```
-
-- **Design branch**: project type, status, style, timeline, budget, notes
-- **Web branch**: project type, design status, features, timeline, budget, notes
-- Supports sequential "Both" flow with Part 1/2 indicators
-- WhatsApp wa.me link with pre-formatted message
-
-## Key Files
-
-| File                            | Purpose                                           |
-| ------------------------------- | ------------------------------------------------- |
-| `src/app/globals.css`           | Theme variables, animation keyframes, base styles |
-| `src/contexts/ThemeContext.tsx` | Dark/light mode with localStorage persistence     |
-| `src/hooks/useTranslation.ts`   | i18n hook (RO/EN)                                 |
-| `public/illustration.svg`       | Hero section illustration                         |
-| `public/helo.jpg`               | About section portrait                            |
-
-## Environment Notes
-
-- No test runner configured (verified by checking package.json)
-- Umami analytics at `umami.stefann.duckdns.org`
-- Umami ID: `3569f73a-4882-49da-b305-604fdd3b1389`
+- Canonical URL defaults to `https://stefannasturas.vercel.app` (`NEXT_PUBLIC_SITE_URL` override).
+- Contact: `klazer220033@gmail.com`, GitHub `kLaz3r`, LinkedIn `stefan-nasturas`.
+- Featured projects (in order): Forma, Nuvtra, PhotoWeave. Old `github.com/photoweave/` link is dead; correct repo is `github.com/kLaz3r/photoweave`.
+- No test runner in this portfolio repo. Do not add a CV PDF unless the owner supplies the current one; `/resume` prints to PDF from the browser.
+- Matomo analytics script preserved in root layout.

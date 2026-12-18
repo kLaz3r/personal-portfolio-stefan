@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="forma-title forma-desc">
+  <title id="forma-title">Illustrative cover for Forma</title>
+  <desc id="forma-desc">Stylised illustration of an infinite whiteboard with sticky notes, shapes, a connector and two collaborator cursors. It is an illustration, not a product screenshot.</desc>
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#2a2a2a"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141414"/>
+      <stop offset="1" stop-color="#1d1b17"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)" opacity="0.8"/>
+  <circle cx="1030" cy="110" r="190" fill="#fdb00a" opacity="0.08"/>
+  <circle cx="150" cy="590" r="230" fill="#fdb00a" opacity="0.06"/>
+
+  <!-- Connector -->
+  <path d="M340 342 C 470 250, 650 250, 790 330" fill="none" stroke="#fdb00a" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <circle cx="340" cy="342" r="8" fill="#fdb00a"/>
+  <circle cx="790" cy="330" r="8" fill="#fdb00a"/>
+
+  <!-- Sticky note -->
+  <g filter="url(#shadow)" transform="rotate(-4 270 330)">
+    <rect x="150" y="230" width="230" height="200" rx="16" fill="#fdb00a"/>
+    <rect x="176" y="268" width="150" height="14" rx="7" fill="#141414" opacity="0.85"/>
+    <rect x="176" y="300" width="120" height="14" rx="7" fill="#141414" opacity="0.55"/>
+    <rect x="176" y="332" width="138" height="14" rx="7" fill="#141414" opacity="0.55"/>
+  </g>
+
+  <!-- Rectangle element -->
+  <g filter="url(#shadow)">
+    <rect x="500" y="140" width="250" height="140" rx="18" fill="#2b2b2b" stroke="#fdb00a" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="530" y="178" width="130" height="13" rx="6.5" fill="#f5f5f5" opacity="0.85"/>
+    <rect x="530" y="206" width="170" height="11" rx="5.5" fill="#f5f5f5" opacity="0.4"/>
+    <rect x="530" y="230" width="110" height="11" rx="5.5" fill="#f5f5f5" opacity="0.4"/>
+  </g>
+
+  <!-- Ellipse element -->
+  <g filter="url(#shadow)">
+    <ellipse cx="610" cy="430" rx="128" ry="92" fill="#fdb00a" fill-opacity="0.14" stroke="#f5f5f5" stroke-opacity="0.55" stroke-width="2.5"/>
+    <rect x="548" y="418" width="124" height="12" rx="6" fill="#f5f5f5" opacity="0.7"/>
+    <rect x="570" y="442" width="80" height="10" rx="5" fill="#f5f5f5" opacity="0.35"/>
+  </g>
+
+  <!-- Diamond element -->
+  <g filter="url(#shadow)">
+    <rect x="800" y="300" width="150" height="150" rx="18" fill="#222" stroke="#f5f5f5" stroke-opacity="0.35" stroke-width="2" transform="rotate(45 875 375)"/>
+    <rect x="837" y="360" width="76" height="11" rx="5.5" fill="#f5f5f5" opacity="0.65"/>
+    <rect x="850" y="382" width="50" height="9" rx="4.5" fill="#f5f5f5" opacity="0.3"/>
+  </g>
+
+  <!-- Cursor 1 -->
+  <g transform="translate(432 200)">
+    <path d="M0 0 L28 11 L16 15 L11 28 Z" fill="#fdb00a" stroke="#141414" stroke-width="2"/>
+    <rect x="26" y="22" width="86" height="26" rx="13" fill="#fdb00a"/>
+    <text x="69" y="40" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="700" fill="#141414">Stefan</text>
+  </g>
+
+  <!-- Cursor 2 -->
+  <g transform="translate(900 470)">
+    <path d="M0 0 L28 11 L16 15 L11 28 Z" fill="#f5f5f5" stroke="#141414" stroke-width="2"/>
+    <rect x="26" y="22" width="58" height="26" rx="13" fill="#f5f5f5"/>
+    <text x="55" y="40" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="700" fill="#141414">Visitor</text>
+  </g>
+
+  <!-- Label -->
+  <g transform="translate(64 52)">
+    <rect x="0" y="-30" width="230" height="48" rx="24" fill="#141414" fill-opacity="0.72" stroke="#fdb00a" stroke-opacity="0.5"/>
+    <text x="24" y="1" font-family="Montserrat, Arial, sans-serif" font-size="21" font-weight="700" fill="#f5f5f5">Forma · live canvas</text>
+  </g>
+</svg>

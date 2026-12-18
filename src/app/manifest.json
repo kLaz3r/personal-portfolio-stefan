@@ -1,6 +1,7 @@
 {
-  "name": "Stefan Nasturas",
-  "short_name": "WebDev",
+  "name": "Stefan Nasturas — Full-Stack Developer",
+  "short_name": "Stefan Nasturas",
+  "description": "Portfolio and case studies of Stefan Nasturas, full-stack developer.",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +16,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#141414",
+  "background_color": "#141414",
   "display": "standalone"
 }
