@@ -1,0 +1,345 @@
+---
+import Icon from "./Icon.astro";
+
+const navItems = [
+  { id: "projects", label: "Projects", href: "/#projects" },
+  { id: "skills", label: "Skills", href: "/#skills" },
+  { id: "experience", label: "Experience", href: "/#experience" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "contact", label: "Contact", href: "/#contact" },
+];
+
+const rawPathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const normalizedPathname = rawPathname.replace(/\.html$/, "");
+const pathname =
+  normalizedPathname === "/index" || normalizedPathname === ""
+    ? "/"
+    : normalizedPathname;
+
+const isSectionActive = (id: string) => {
+  if (pathname === "/") return false;
+  if (id === "projects" && pathname.startsWith("/projects")) return true;
+  return false;
+};
+
+const isResumeActive = pathname === "/resume";
+---
+
+<header
+  class="no-print gpu-accelerated fixed left-0 right-0 top-0 z-50 border-b border-brand-primary/40 bg-background/75 backdrop-blur-md"
+>
+  <nav
+    aria-label="Main navigation"
+    class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-6"
+  >
+    <a
+      href="/"
+      data-nav-home
+      class="flex shrink-0 items-center gap-2.5 rounded-md"
+      aria-label="Stefan Nasturas — home"
+    >
+      <img
+        src="/Logo-light.svg" loading="lazy" decoding="async"
+        alt=""
+        aria-hidden="true"
+        width="40"
+        height="40"
+        class="h-9 w-9 md:h-11 md:w-11 dark:hidden"
+      />
+      <img
+        src="/Logo-dark.svg" loading="lazy" decoding="async"
+        alt=""
+        aria-hidden="true"
+        width="40"
+        height="40"
+        class="hidden h-9 w-9 md:h-11 md:w-11 dark:block"
+      />
+      <span
+        class="hidden font-montserrat text-base font-bold text-foreground sm:inline md:text-lg"
+      >
+        Stefan Nasturas
+      </span>
+    </a>
+
+    <div class="hidden items-center gap-5 lg:flex">
+      <ul class="flex items-center gap-5 xl:gap-7">
+        {
+          navItems.map((item) => {
+            const active = isSectionActive(item.id);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  data-nav-section={item.id}
+                  data-nav-variant="desktop"
+                  aria-current={active ? "location" : undefined}
+                  class={`rounded-md px-0.5 py-2 font-montserrat text-base font-semibold transition-colors duration-200 hover:text-brand-text xl:text-lg ${
+                    active
+                      ? "text-brand-text underline decoration-brand-primary decoration-2 underline-offset-8"
+                      : "text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="/resume"
+          aria-current={isResumeActive ? "page" : undefined}
+          class={`inline-flex items-center rounded-full border-2 border-brand-primary px-4 py-1.5 font-montserrat text-sm font-bold transition-colors ${
+            isResumeActive
+              ? "bg-brand-primary text-[#141414]"
+              : "bg-transparent text-foreground hover:bg-brand-primary hover:text-[#141414]"
+          }`}
+        >
+          Resume
+        </a>
+        <button
+          type="button"
+          data-theme-toggle
+          class="rounded-full p-2.5 text-foreground transition-colors hover:bg-background-tertiary hover:text-brand-text"
+          aria-label="Switch to dark mode"
+        >
+          <Icon name="moon" class="h-6 w-6 dark:hidden" />
+          <Icon name="sun" class="hidden h-6 w-6 dark:block" />
+        </button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1 lg:hidden">
+      <button
+        type="button"
+        data-theme-toggle
+        class="rounded-full p-2.5 text-foreground transition-colors hover:bg-background-tertiary hover:text-brand-text"
+        aria-label="Switch to dark mode"
+      >
+        <Icon name="moon" class="h-6 w-6 dark:hidden" />
+        <Icon name="sun" class="hidden h-6 w-6 dark:block" />
+      </button>
+      <button
+        type="button"
+        data-menu-button
+        class="rounded-md p-2 text-foreground transition-colors hover:text-brand-text"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open main menu"
+      >
+        <Icon name="menu" class="h-8 w-8" data-menu-icon="closed" />
+        <Icon name="x" class="hidden h-8 w-8" data-menu-icon="open" />
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    hidden
+    class="border-t border-background-tertiary bg-background/95 backdrop-blur-md lg:hidden"
+  >
+    <div class="mx-auto max-w-7xl px-4 py-4">
+      <ul class="flex flex-col">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-mobile-link
+                data-nav-section={item.id}
+                data-nav-variant="mobile"
+                aria-current={isSectionActive(item.id) ? "location" : undefined}
+                class={`flex items-center rounded-lg px-3 py-3 font-montserrat text-2xl font-semibold transition-colors hover:bg-background-tertiary ${
+                  isSectionActive(item.id)
+                    ? "text-brand-text"
+                    : "text-foreground"
+                }`}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="mt-2 border-t border-background-tertiary pt-3">
+          <a
+            href="/resume"
+            data-mobile-link
+            aria-current={isResumeActive ? "page" : undefined}
+            class="btn-primary w-full"
+          >
+            Resume
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  (function () {
+    const root = document.documentElement;
+    const themeButtons =
+      document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+
+    function syncThemeLabels() {
+      const isDark = root.classList.contains("dark");
+      themeButtons.forEach((button) => {
+        button.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light mode" : "Switch to dark mode",
+        );
+      });
+    }
+
+    function applyTheme(theme: "light" | "dark") {
+      root.classList.remove("light", "dark");
+      root.classList.add(theme);
+      root.style.colorScheme = theme;
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {
+        // Storage can be unavailable in private browsing; theming still works.
+      }
+      syncThemeLabels();
+    }
+
+    themeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        applyTheme(root.classList.contains("dark") ? "light" : "dark");
+      });
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key !== "theme") return;
+      if (event.newValue === "light" || event.newValue === "dark") {
+        const theme: "light" | "dark" = event.newValue;
+        root.classList.remove("light", "dark");
+        root.classList.add(theme);
+        root.style.colorScheme = theme;
+        syncThemeLabels();
+      }
+    });
+
+    syncThemeLabels();
+
+    const sectionIds = [
+      "projects",
+      "skills",
+      "experience",
+      "about",
+      "contact",
+    ];
+    const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+
+    function setActiveSection(activeId: string) {
+      document
+        .querySelectorAll<HTMLElement>("[data-nav-section]")
+        .forEach((link) => {
+        const active = link.dataset.navSection === activeId;
+        const desktop = link.dataset.navVariant === "desktop";
+        link.classList.toggle("text-brand-text", active);
+        link.classList.toggle("text-foreground", !active);
+        if (desktop) {
+          link.classList.toggle("underline", active);
+          link.classList.toggle("decoration-brand-primary", active);
+          link.classList.toggle("decoration-2", active);
+          link.classList.toggle("underline-offset-8", active);
+        }
+        if (active) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    if (pathname === "/") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible[0]) {
+            setActiveSection(visible[0].target.id);
+          }
+        },
+        { rootMargin: "-40% 0px -50% 0px", threshold: 0 },
+      );
+
+      const elements = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((el) => el !== null);
+
+      elements.forEach((element) => observer.observe(element));
+    }
+
+    const menuButton =
+      document.querySelector<HTMLButtonElement>("[data-menu-button]");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const closedIcon = document.querySelector('[data-menu-icon="closed"]');
+    const openIcon = document.querySelector('[data-menu-icon="open"]');
+    const homeLink = document.querySelector("[data-nav-home]");
+    const mobileLinks = document.querySelectorAll("[data-mobile-link]");
+    let isOpen = false;
+
+    function setMenuOpen(open: boolean, focusButton = false) {
+      isOpen = open;
+      if (!mobileMenu || !menuButton) return;
+      mobileMenu.hidden = !open;
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute(
+        "aria-label",
+        open ? "Close main menu" : "Open main menu",
+      );
+      if (closedIcon) closedIcon.classList.toggle("hidden", open);
+      if (openIcon) openIcon.classList.toggle("hidden", !open);
+
+      if (open) {
+        window.setTimeout(() => {
+          const firstFocusable =
+            mobileMenu.querySelector<HTMLElement>("a[href]");
+          firstFocusable?.focus();
+        }, 50);
+      } else if (focusButton) {
+        menuButton.focus();
+      }
+    }
+
+    menuButton?.addEventListener("click", () => setMenuOpen(!isOpen));
+
+    homeLink?.addEventListener("click", () => setMenuOpen(false));
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false, true));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!isOpen || !mobileMenu || !menuButton) return;
+
+      if (event.key === "Escape") {
+        setMenuOpen(false, true);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = mobileMenu.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled])",
+      );
+      if (!focusable || focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  })();
+</script>

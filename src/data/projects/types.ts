@@ -1,3 +1,5 @@
+export type ProjectCategory = "personal" | "client";
+
 export type ImageAsset = {
   src: string;
   alt: string;
@@ -6,6 +8,8 @@ export type ImageAsset = {
   height: number;
   /** SVG/illustrative assets that should bypass the image optimizer. */
   unoptimized?: boolean;
+  /** Narrow image (for example a mobile screenshot) shown in a two-column gallery row. */
+  half?: boolean;
 };
 
 export type StackGroup = {
@@ -122,6 +126,10 @@ export type Project = {
   name: string;
   tagline: string;
   summary: string;
+  /** "personal" for self-directed products, "client" for paid client work. */
+  category: ProjectCategory;
+  /** Shown as the flagship project in the Personal Projects section. */
+  flagship?: boolean;
   featured: boolean;
   order: number;
   role: string;
@@ -130,11 +138,17 @@ export type Project = {
   statusDetail?: string;
   cover: ImageAsset;
   tags: string[];
+  /** Short, concrete engineering highlights shown on the flagship card. */
+  highlights?: string[];
   quickFacts: { label: string; value: string }[];
   stack: StackGroup[];
   links: {
     live?: string;
+    /** Overrides the default "Live demo" / "Visit website" link label. */
+    liveLabel?: string;
     repo?: string;
+    /** Shown when source cannot be linked publicly (for example private client work). */
+    sourceNote?: string;
     additional?: { label: string; href: string }[];
   };
   sections: CaseStudySection[];

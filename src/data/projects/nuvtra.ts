@@ -4,23 +4,25 @@ export const nuvtra: Project = {
   slug: "nuvtra",
   name: "Nuvtra",
   tagline:
-    "A full-stack social platform with feeds, messaging, moderation, creator analytics, and a self-hosted auth stack.",
+    "A full-stack social platform with handle-based auth, feeds, messaging, Creator Studio, moderation, and read-only guest browsing.",
   summary:
-    "Nuvtra is a self-contained social network built with Next.js 15, TypeScript, PostgreSQL, Drizzle ORM, Better Auth, and Vercel Blob. It covers posting and media, social interactions, discovery, direct messages, stories, moderation, and an admin dashboard without relying on an external auth provider.",
+    "Nuvtra is a self-contained social network built with Next.js 15, TypeScript, PostgreSQL, Drizzle ORM, Better Auth, and Vercel Blob. It covers handle-based accounts, posts and media uploads, follows, likes, comments, notifications, direct messages, stories, search, moderation, creator analytics, and a PWA shell without relying on an external auth provider.",
+  category: "personal",
+  flagship: false,
   featured: true,
   order: 2,
   role: "Full-stack developer",
   timeframe: "2024 – Present",
   status: "Live demo",
   statusDetail:
-    "Deployed on Vercel with a Neon PostgreSQL database and Vercel Blob storage. The UI copy is currently in Romanian.",
+    "Deployed on Vercel with a Neon PostgreSQL database and Vercel Blob storage. The UI copy is in Romanian. Visitors can browse the public feed, posts, profiles, and search in a read-only guest mode, or create an account with a handle and password (no email required) to post and interact.",
   cover: {
-    src: "/ss/nuvtra-signin.png",
-    alt: "Nuvtra sign-in page in Romanian, showing the brand headline, email and password fields, and login button.",
+    src: "/ss/nuvtra-cover.webp",
+    alt: "Nuvtra authenticated feed in Romanian showing the story tray, post composer, For You and Following tabs, a photo post from Maya Popescu, trending hashtags, follow suggestions, and the icon navigation rail.",
     caption:
-      "Nuvtra sign-in screen (Romanian UI copy). Screenshot from the project repository.",
-    width: 2560,
-    height: 1600,
+      "The authenticated feed: story tray, composer, For You/Following tabs, photo posts, trending hashtags, follow suggestions, and the responsive icon sidebar. Screenshot from the deployed app with demo data.",
+    width: 1600,
+    height: 900,
   },
   tags: [
     "Next.js 15",
@@ -29,12 +31,18 @@ export const nuvtra: Project = {
     "Drizzle ORM",
     "Better Auth",
     "Vercel Blob",
+    "PWA",
+  ],
+  highlights: [
+    "Handle-based Better Auth accounts, HTTP-only sessions, read-only guest browsing, and server-derived authorization on every route.",
+    "57 route handlers, 19 PostgreSQL tables across 12 migrations, cursor pagination, and database-backed rate limiting.",
+    "Feeds, multi-image posts, comments, follows, DMs, stories, notifications, Creator Studio, admin moderation, and a PWA shell.",
   ],
   quickFacts: [
-    { label: "Type", value: "Social network web application" },
-    { label: "Database", value: "PostgreSQL (Neon) via Drizzle ORM" },
-    { label: "API surface", value: "55 Next.js route handlers" },
-    { label: "Schema", value: "19 tables across 12 ordered SQL migrations" },
+    { label: "Type", value: "Full-stack social networking platform (Romanian UI)" },
+    { label: "Database", value: "PostgreSQL (Neon) via Drizzle ORM — 19 tables, 12 migrations" },
+    { label: "API surface", value: "57 Next.js route handlers and 14 App Router pages" },
+    { label: "Auth & access", value: "Better Auth handle/password sessions + read-only guest mode" },
   ],
   stack: [
     {
@@ -46,17 +54,20 @@ export const nuvtra: Project = {
         "Tailwind CSS",
         "shadcn/ui + Radix UI",
         "next-themes",
+        "PWA manifest + service worker",
       ],
     },
     {
       category: "Backend & auth",
       items: [
-        "Better Auth (email + password)",
+        "Better Auth (handle + password)",
         "Next.js Route Handlers",
         "Zod",
         "@t3-oss/env-nextjs",
         "Database-backed rate limiting",
         "Same-origin CSRF checks",
+        "Server-Sent Events change stream",
+        "Vercel Cron",
       ],
     },
     {
@@ -65,6 +76,7 @@ export const nuvtra: Project = {
         "PostgreSQL (Neon)",
         "Drizzle ORM / Drizzle Kit",
         "Vercel Blob",
+        "sharp image re-encoding",
         "GIN / trigram indexes",
         "unstable_cache + revalidateTag",
       ],
@@ -96,7 +108,7 @@ export const nuvtra: Project = {
           paragraphs: [
             "Social applications combine nearly every difficult part of product engineering in one place: authentication, relational data with many-to-many relationships, media uploads, privacy rules, notifications, moderation, search, and feeds that must stay fast as data grows.",
             "Nuvtra set out to build a complete social network — accounts, text and image posts, likes, comments, follows, notifications, search, stories, collections, direct messages, creator analytics, and moderation — as a self-contained application that can run on Vercel's Hobby tier without an external auth provider or paid service.",
-            "That constraint shaped the architecture: authentication is self-hosted with Better Auth in the same PostgreSQL database, media is stored in Vercel Blob through an authenticated server route, and every feature is implemented in one Next.js codebase with explicit server-side authorization.",
+            "That constraint shaped the architecture: accounts are identified by a permanent handle and authenticated by self-hosted Better Auth in the same PostgreSQL database, media is validated and re-encoded by an authenticated server route before going to Vercel Blob, and every feature is implemented in one Next.js codebase with explicit server-side authorization. Visitors can also browse public content read-only without creating an account.",
           ],
         },
       ],
@@ -110,20 +122,20 @@ export const nuvtra: Project = {
           type: "cards",
           cards: [
             {
-              title: "Accounts & profiles",
-              body: "Email and password sign-up/sign-in, persistent HTTP-only sessions, editable usernames, bios, locations, avatars, private-account toggle, verified badges managed server-side, and account data export and deletion in settings.",
+              title: "Accounts, profiles & guest browsing",
+              body: "Handle and password sign-up/sign-in with persistent HTTP-only sessions, editable display name, bio, country and avatar, private-account toggle, verified badges managed server-side, account data export and deletion — plus read-only guest browsing of public feeds, posts, profiles, and search.",
             },
             {
-              title: "Posts & social graph",
-              body: "Text and multi-image posts (up to four images), optimistic likes, paginated comments, follow/unfollow, mentions and hashtags, bookmarks, collections, pinned posts, drafts, and scheduled posts.",
+              title: "Posts, social graph & discovery",
+              body: "Text and multi-image posts (up to four images), optimistic likes, paginated comments, follow/unfollow, mentions and hashtags, bookmarks, collections, pinned posts, 24-hour stories, For You/Following feeds, trending topics, debounced people/post search, and follow suggestions.",
             },
             {
-              title: "Discovery & messaging",
-              body: "For You and Following feeds, interest-ranked posts from hashtags, trending topics, debounced people/post search, 1:1 direct messages with unread counts and read state, 24-hour stories, and follow suggestions.",
+              title: "Messaging, notifications & creator tools",
+              body: "1:1 direct messages with unread counts and read-state tracking, a floating desktop DM panel, in-app notifications for likes, comments, follows, mentions and messages, Creator Studio totals, a 14-day audience chart, and per-post unique views, likes, comments, and bookmarks.",
             },
             {
-              title: "Safety & operations",
-              body: "Reports, blocks, moderation status filtering, soft deletion, role-protected admin dashboard with report queue and user management, creator analytics with 14-day audience growth, and a normalized database query monitor.",
+              title: "Safety, admin & operations",
+              body: "Reports, blocks, moderation status filtering, soft deletion, role-protected admin dashboard with report queue and user management, a normalized database query monitor, drafts and scheduled posts (API-managed, published by a Vercel Cron job), and a production PWA service worker.",
             },
           ],
         },
@@ -131,7 +143,7 @@ export const nuvtra: Project = {
           type: "callout",
           title: "Deliberate constraints and non-goals",
           tone: "info",
-          body: "The product targets a single Next.js deployment and managed PostgreSQL/Blob services. UI copy is Romanian only. Scheduled posts are published lazily when feed/query code runs, and messaging/notifications use visibility-aware polling rather than WebSockets or SSE.",
+          body: "UI copy is Romanian only. Accounts have no user-facing email, so email verification, password reset, and OAuth are not implemented. Direct messages use visibility-aware polling while notifications combine polling with a short-lived Server-Sent Events change stream; there is no WebSocket layer. Reports, blocks, drafts, and scheduled posts are API-backed, with report/block and draft/scheduling UI not yet built.",
         },
       ],
     },
@@ -143,9 +155,30 @@ export const nuvtra: Project = {
         {
           type: "paragraphs",
           paragraphs: [
-            "A new visitor creates an account with an email and password and lands on a feed with two tabs: Pentru tine (For You) and Urmărești (Following). The For You feed ranks posts by hashtags drawn from content the user has liked, saved, or seen from followed accounts, while both feeds load more posts through cursor-based infinite scroll.",
-            "From the composer, a user can publish text and up to four images, save a draft, or schedule a post for later. They can like, comment, save, share, pin, edit, or soft-delete their own posts; follow other accounts; and receive in-app notifications for likes, comments, follows, and mentions. A notification for a like or follow is removed when the underlying action is undone, so a later re-like or re-follow creates a fresh notification.",
-            "Profiles collect posts, follower/following lists, and a bio; search returns users and posts; messages provide 1:1 threads with unread counts; stories expire after 24 hours; collections organize saved posts. Creators get a dashboard with totals, a 14-day audience chart, and per-post unique views, likes, comments, and bookmarks. Admins get a protected area for platform stats, reports, user verification/roles, soft deletion, and database query monitoring.",
+            "A visitor lands on the For You feed in guest mode and can read public posts, comments, profiles, stories, trending topics, and search results. A guest banner explains that signing in unlocks posting, liking, commenting, saving, following, and messaging; public APIs return explicit public DTOs while mutation routes reject guests with 401.",
+            "A new account is created with a unique handle, display name, country, password, and optional bio — no email address is requested on the client. Better Auth's required email column is filled internally with a synthetic `<hex-handle>@nuvtra.local` value that is never shown or editable. Once signed in, the feed has two tabs: Pentru tine (For You) and Urmărești (Following). The For You feed ranks posts by hashtags drawn from content the user has liked, saved, or seen from followed accounts, while both feeds load more posts through cursor-based infinite scroll.",
+            "From the composer, a user can publish text and up to four images. They can like, comment, save, share, pin, edit, or soft-delete their own posts; follow other accounts; and receive in-app notifications for likes, comments, follows, mentions, and messages. Profiles collect posts, follower/following lists, country, and bio; search returns users and posts; messages provide 1:1 threads with unread counts and a floating desktop panel; stories expire after 24 hours; collections organize saved posts. Creators get the Creator Studio dashboard, and admins get a protected area for platform stats, reports, user verification/roles, soft deletion, and database query monitoring.",
+          ],
+        },
+        {
+          type: "images",
+          images: [
+            {
+              src: "/ss/nuvtra-feed.webp",
+              alt: "Nuvtra For You feed in Romanian showing a photo post of a cat, hashtags, like and comment controls, trending topics, follow suggestions, and the right-hand navigation rail.",
+              caption:
+                "The For You feed with a photo post, hashtag links, optimistic like/comment controls, trending topics, and follow suggestions (Romanian UI, demo data).",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: "/ss/nuvtra-profile.webp",
+              alt: "Nuvtra profile page for @stefan_nasturas showing the avatar, Romania country label, follower counts, bio, and the user's posts.",
+              caption:
+                "Profiles show handle, country, follower/following counts, bio, and paginated posts; profile URLs accept either the user id or handle.",
+              width: 1600,
+              height: 900,
+            },
           ],
         },
         {
@@ -153,24 +186,25 @@ export const nuvtra: Project = {
           diagram: {
             kind: "sequence",
             id: "nuvtra-auth-flow",
-            title: "Sign-in and authenticated request flow",
+            title: "Handle sign-in and authenticated request flow",
             caption:
-              "Simplified authentication sequence based on the repository's README and auth route handler.",
+              "Simplified authentication sequence based on the repository's README, middleware, and auth route handler.",
             summary:
-              "Credentials are posted to Better Auth through a rate-limited Next.js route; Better Auth verifies the password hash against PostgreSQL and sets an HTTP-only session cookie. Later requests validate the session server-side before route handlers query the database.",
+              "The client maps the handle to a synthetic internal email address and posts credentials to the rate-limited Better Auth route. Better Auth verifies the password hash against PostgreSQL and sets an HTTP-only session cookie. Later requests validate the session server-side before route handlers query the database, while guest requests use nullable-viewer public DTOs.",
             actors: ["Browser", "Next.js API", "Better Auth", "PostgreSQL"],
             messages: [
               {
                 step: 1,
                 from: "Browser",
                 to: "Next.js API",
-                label: "POST /api/auth/sign-in/email with email and password",
+                label:
+                  "Map handle to <hex-handle>@nuvtra.local and POST /api/auth/sign-in/email with password",
               },
               {
                 step: 2,
                 from: "Next.js API",
                 to: "PostgreSQL",
-                label: "Rate-limit buckets: per email/handle and per IP",
+                label: "Rate-limit buckets: per handle/email and per IP",
               },
               {
                 step: 3,
@@ -188,26 +222,30 @@ export const nuvtra: Project = {
                 step: 5,
                 from: "Better Auth",
                 to: "Browser",
-                label: "Set-Cookie with HTTP-only session cookie (token stripped from JSON body)",
+                label:
+                  "Set-Cookie with HTTP-only session cookie (session token stripped from JSON body)",
                 response: true,
               },
               {
                 step: 6,
                 from: "Browser",
                 to: "Next.js API",
-                label: "Authenticated request (for example POST /api/posts/create) with session cookie",
+                label:
+                  "Authenticated request (for example POST /api/posts/create) with session cookie",
               },
               {
                 step: 7,
                 from: "Next.js API",
                 to: "PostgreSQL",
-                label: "Validate session, authorize ownership/blocks/privacy, then read or write data",
+                label:
+                  "Validate session, authorize ownership/blocks/privacy, then read or write data",
               },
               {
                 step: 8,
                 from: "Next.js API",
                 to: "Browser",
-                label: "JSON response with user-controlled DTO or consistent error payload",
+                label:
+                  "JSON response with explicit user-controlled DTO or consistent error payload",
                 response: true,
               },
             ],
@@ -227,9 +265,9 @@ export const nuvtra: Project = {
             id: "nuvtra-architecture",
             title: "System architecture",
             caption:
-              "Simplified system diagram: browser, Vercel-hosted Next.js app, middleware, feature and auth route handlers, PostgreSQL, and Vercel Blob.",
+              "Simplified system diagram: browser, Vercel-hosted Next.js app, middleware, feature and auth route handlers, PostgreSQL, Vercel Blob, and a Vercel Cron job.",
             summary:
-              "The browser communicates over HTTPS with a single Next.js deployment on Vercel. Middleware gates pages by session cookie and rejects cross-site mutating API requests. Route handlers derive the user from the session, call the Better Auth handler, validate inputs with Zod, and access PostgreSQL through Drizzle or store validated images in Vercel Blob.",
+              "The browser communicates over HTTPS with a single Next.js deployment on Vercel. Middleware gates pages by session cookie, allows public read-only routes for guests, and rejects cross-site mutating API requests. Route handlers derive the user from the session (or treat the viewer as null for guests), call the Better Auth handler, validate inputs with Zod, access PostgreSQL through Drizzle, and store validated images in Vercel Blob. A Vercel Cron job publishes due scheduled posts, and a service worker caches the app shell for offline use.",
             columns: [
               {
                 title: "Browser",
@@ -238,12 +276,17 @@ export const nuvtra: Project = {
                   {
                     title: "App Router pages",
                     detail:
-                      "Feed, post detail, profile, search, messages, saved, creator, admin, settings, auth",
+                      "Feed, post detail, profile, search, messages, saved, Creator Studio, admin, settings, auth, followers/following",
                   },
                   {
                     title: "Client interactions",
                     detail:
-                      "Optimistic likes, debounced search, infinite scroll, visibility-aware polling",
+                      "Optimistic likes, debounced search, infinite scroll, visibility-aware polling + SSE notification change stream",
+                  },
+                  {
+                    title: "PWA service worker",
+                    detail:
+                      "public/sw.js caches the app shell and static runtime assets; unregistered in development",
                   },
                 ],
               },
@@ -254,22 +297,22 @@ export const nuvtra: Project = {
                   {
                     title: "Middleware",
                     detail:
-                      "Session cookie gate for protected pages; same-origin checks for mutating API requests",
+                      "Session-cookie gate for protected pages; whitelists public read-only routes; same-origin checks for mutating API requests",
                   },
                   {
                     title: "Server Components + Route Handlers",
                     detail:
-                      "55 API route handlers covering posts, social graph, messages, stories, collections, admin, creator",
+                      "57 route handlers covering posts, social graph, messages, stories, collections, notifications, creator, admin, cron",
                   },
                   {
                     title: "Better Auth handler",
                     detail:
-                      "/api/auth/[...all] with rate limits and session-token stripping",
+                      "/api/auth/[...all] with rate limits, handle-to-synthetic-email mapping, and session-token stripping",
                   },
                   {
-                    title: "Upload API",
+                    title: "Upload & stream routes",
                     detail:
-                      "/api/upload: auth, MIME/size allow-list, magic-byte check, sharp re-encode, then put to Blob",
+                      "/api/upload: auth, MIME/size allow-list, magic-byte check, sharp re-encode, then put to Blob; /api/notifications/stream: short-lived SSE change events",
                   },
                 ],
               },
@@ -280,22 +323,27 @@ export const nuvtra: Project = {
                   {
                     title: "PostgreSQL (Neon)",
                     detail:
-                      "19 tables via Drizzle ORM; unique constraints, check constraints, cursor and GIN indexes",
+                      "19 tables via Drizzle ORM; unique and check constraints, cursor and GIN indexes",
                   },
                   {
                     title: "Vercel Blob",
                     detail:
                       "Public image URLs referenced by posts, stories, and avatars",
                   },
+                  {
+                    title: "Vercel Cron",
+                    detail:
+                      "/api/cron/publish-scheduled runs every minute with CRON_SECRET and publishes due drafts/scheduled posts",
+                  },
                 ],
               },
             ],
             flows: [
-              "HTTPS: browser → middleware → pages and route handlers on Vercel.",
-              "Auth: Better Auth reads and writes sessions, accounts, and users in PostgreSQL; responses set HTTP-only cookies.",
-              "Data: feature route handlers query PostgreSQL through Drizzle with server-derived user ids and Zod-validated payloads.",
-              "Media: browser sends multipart form data to /api/upload; the server validates and re-encodes the image, then uploads it to Vercel Blob and stores the URL in PostgreSQL.",
-              "Background-ish work: scheduled posts are published lazily by guarded indexed queries; expired rate-limit buckets are cleaned opportunistically.",
+              "HTTPS: browser → middleware → pages and route handlers on Vercel; guests are allowed on /, /feed, /search, /post/:id, /user/:id, and public read APIs.",
+              "Auth: Better Auth reads and writes sessions, accounts, and users in PostgreSQL; responses set HTTP-only cookies and strip session tokens from JSON bodies.",
+              "Data: feature route handlers query PostgreSQL through Drizzle with server-derived user ids (or nullable viewer for guests) and Zod-validated payloads.",
+              "Media: browser sends multipart form data to /api/upload; the server validates and re-encodes the image, uploads it to Vercel Blob, and stores the URL in PostgreSQL; removed media blobs are cleaned up.",
+              "Async work: notifications and unread counts poll on a visibility-aware schedule and subscribe to /api/notifications/stream for refetch signals; the cron route publishes due scheduled posts.",
             ],
           },
         },
@@ -310,12 +358,16 @@ export const nuvtra: Project = {
           type: "cards",
           cards: [
             {
-              title: "Self-hosted Better Auth over an external provider",
-              body: "Sessions, accounts, and users live in the same PostgreSQL database through Drizzle, so the app needs no third-party auth domain or paid service. Identity is always derived from the server-validated session, and the auth route strips session tokens from JSON responses while preserving Set-Cookie headers.",
+              title: "Self-hosted Better Auth with permanent handles",
+              body: "Accounts are identified by a unique, case-insensitive handle instead of an email address. Better Auth still requires an email column, so the server maps each handle to a synthetic internal <hex-handle>@nuvtra.local address that is never exposed or editable. Sessions, accounts, and users live in the same PostgreSQL database through Drizzle, so the app needs no third-party auth domain or paid service. Identity is always derived from the server-validated session, and the auth route strips session tokens from JSON responses while preserving Set-Cookie headers.",
+            },
+            {
+              title: "Guest browsing as a first-class read-only mode",
+              body: "Guests are simply requests without a session cookie — there is no anonymous database user. Middleware whitelists public read routes, public APIs accept a nullable viewer and hide private, deleted, or moderated content, and guest UI locks mutations behind sign-in prompts while APIs return 401. This lets recruiters and visitors explore the product immediately without weakening access control.",
             },
             {
               title: "Server-side authorization and explicit DTOs",
-              body: "API routes never trust client-supplied user ids. Ownership checks, block relationships, and private-account gates are applied across feeds, search, post detail, comments, likes, follows, saves, collections, stories, views, and messaging, and public profiles are returned through explicit DTOs instead of raw user rows.",
+              body: "API routes never trust client-supplied user ids. Ownership checks, block relationships, and private-account gates are applied across feeds, search, post detail, comments, likes, follows, saves, collections, stories, views, and messaging, and public profiles are returned through explicit DTOs instead of raw user rows; post DTOs strip internal moderation and scheduling fields.",
             },
             {
               title: "Keyset cursor pagination over offset pages",
@@ -323,19 +375,19 @@ export const nuvtra: Project = {
             },
             {
               title: "Database-backed rate limiting",
-              body: "A fixed-window limiter is implemented as one atomic INSERT ... ON CONFLICT DO UPDATE per request in PostgreSQL, keyed by a SHA-256 hash of scope, identifier, and client IP. It avoids an extra Redis dependency and applies to sign-in, sign-up, post creation, comments, and uploads, with opportunistic cleanup of expired buckets.",
+              body: "A fixed-window limiter is implemented as one atomic INSERT ... ON CONFLICT DO UPDATE per request in PostgreSQL, keyed by a SHA-256 hash of scope, identifier, and client IP. It avoids an extra Redis dependency and applies to auth, post creation, comments, uploads, messages, likes, follows, blocks, reports, and view tracking, with opportunistic cleanup of expired buckets.",
             },
             {
               title: "Defense in depth for image uploads",
-              body: "The upload route checks MIME type and a 4 MB size limit, detects the real image type from magic bytes, rejects oversized dimensions or pixel counts, re-encodes with sharp (stripping EXIF/GPS metadata), and only then uploads to Vercel Blob. Client-side checks are treated as UX, not security.",
+              body: "The upload route checks MIME type and a 4 MB size limit, detects the real image type from magic bytes, rejects oversized dimensions or pixel counts, re-encodes with sharp (stripping EXIF/GPS metadata), and only then uploads to Vercel Blob. Managed blobs are deleted when media is removed or accounts/posts are deleted. Client-side checks are treated as UX, not security.",
             },
             {
               title: "Caching and aggregated counts",
               body: "Public profile identity and follower counts use unstable_cache with a 60-second revalidation window and tag invalidation on mutations. Feeds aggregate like and comment counts in SQL instead of loading all rows, and public profile lists are paginated.",
             },
             {
-              title: "Polling chosen over real-time transport",
-              body: "Messages and notifications use visibility-aware polling instead of WebSockets or SSE to stay within the single-deployment, Hobby-tier constraint. The trade-off is slightly delayed updates in exchange for much simpler infrastructure and connection lifecycle handling.",
+              title: "Polling + SSE change signals instead of WebSockets",
+              body: "Direct messages use visibility-aware polling (8 s for the open thread, 15 s for conversation lists) and notifications poll every 20 s while visible. A short-lived Server-Sent Events stream (25 s, auto-reconnecting via EventSource) signals when unread notifications change so the UI can refetch sooner, with polling as a fallback. The trade-off is slightly delayed updates in exchange for much simpler serverless infrastructure.",
             },
           ],
         },
@@ -350,11 +402,41 @@ export const nuvtra: Project = {
           type: "bullets",
           items: [
             "Same-origin CSRF guard in middleware: mutating API methods are rejected when Sec-Fetch-Site is cross-site or when the Origin host does not match the forwarded host.",
-            "Auth rate limits: sign-in is limited per email/handle and per IP, sign-up has separate stricter buckets, and IP-only buckets prevent bypassing a per-handle limit by rotating identifiers.",
-            "Notification lifecycle: partial unique indexes prevent duplicate active notifications, while unliking or unfollowing deletes the notification so a later action creates a fresh one.",
+            "Auth rate limits: sign-in is limited per handle and per IP, sign-up has separate stricter buckets, and IP-only buckets prevent bypassing a per-handle limit by rotating identifiers.",
+            "Notification lifecycle: partial unique indexes prevent duplicate active like/follow notifications, unliking or unfollowing deletes the notification, and message notifications are updated in place per unread thread.",
             "Data model hardening: database checks for content lengths, self-follow prevention, unique relationships, soft deletion timestamps, and schema-prefixed tables (nuvtra_*) for safe sharing of a database.",
             "Moderation and admin: posts and comments carry moderation_status; reports have statuses and targets; admin routes are role-protected and expose overview stats, report actions, user updates, and a query monitor that stores normalized query shapes without parameters.",
-            "Deployment gate: a Vercel ignore-build script checks required CI status before deploying.",
+            "Scheduled publishing: a Vercel Cron job calls /api/cron/publish-scheduled every minute with a bearer CRON_SECRET; the handler publishes due scheduled posts.",
+            "PWA delivery: public/sw.js caches the app shell and static assets, using network-first for navigations and Next.js assets and cache-first for static files; the worker is disabled in development to avoid stale caches.",
+          ],
+        },
+        {
+          type: "images",
+          images: [
+            {
+              src: "/ss/nuvtra-messages.webp",
+              alt: "Nuvtra direct messages page in Romanian showing a conversation list with Maya Popescu and a thread of three messages with a message composer and send button.",
+              caption:
+                "Direct messages: 1:1 conversations with unread counts, cursor-loaded history, read-state tracking, and visibility-aware polling.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: "/ss/nuvtra-notifications.webp",
+              alt: "Nuvtra notifications panel opened from the sidebar showing message, comment, and like notifications from Maya Popescu.",
+              caption:
+                "The notifications panel receives in-app changes and offers mark-all-read; unread state also drives badges and the SSE change stream.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: "/ss/nuvtra-search.webp",
+              alt: "Nuvtra search results page for the query 'fotografie' showing users and posts columns with a matching photo post.",
+              caption:
+                "Search queries users and posts with cursor pagination and pg_trgm GIN indexes; hashtags link directly into search.",
+              width: 1600,
+              height: 900,
+            },
           ],
         },
         {
@@ -408,7 +490,7 @@ return NextResponse.json({ url: blob.url });`,
         {
           type: "paragraphs",
           paragraphs: [
-            "The schema is split into twelve ordered SQL migrations, starting from the base auth/social tables and adding hardening constraints, feed features, interactions, creator analytics, moderation, admin roles, rate limits, and performance/security indexes. Core tables are prefixed with nuvtra_ through Drizzle's table creator.",
+            "The schema is split into twelve ordered SQL migrations, starting from the base auth/social tables and adding hardening constraints, feed features, interactions, creator analytics, moderation, admin roles, rate limits, handle-based accounts, scheduled publishing, and performance/security indexes. Core tables are prefixed with nuvtra_ through Drizzle's table creator.",
           ],
         },
         {
@@ -418,17 +500,35 @@ return NextResponse.json({ url: blob.url });`,
             id: "nuvtra-er",
             title: "Core entity relationships",
             caption:
-              "Simplified ER diagram of the central Nuvtra tables; joins such as collections, stories, messages, reports, blocks, views, and rate limits are summarised below.",
+              "Simplified ER diagram of the central Nuvtra tables; collections, collection_post, stories, messages, reports, blocks, views, and rate limits are summarised below.",
             summary:
               "Users author posts, comments, stories, messages, and collections; users follow other users; posts have comments and likes; users save posts and receive notifications. Unique indexes prevent duplicate likes, saves, follows, views, and active notifications.",
             entities: [
               {
                 name: "nuvtra_user",
-                fields: ["id (PK)", "username (unique)", "email (unique)", "role", "verified", "is_private", "deleted_at"],
+                fields: [
+                  "id (PK)",
+                  "username (unique handle)",
+                  "email (synthetic internal)",
+                  "display name / bio / country",
+                  "role",
+                  "verified",
+                  "is_private",
+                  "deleted_at",
+                ],
               },
               {
                 name: "nuvtra_post",
-                fields: ["id (PK)", "author_id → user", "content", "media_urls[]", "hashtags[]", "status", "pinned", "moderation_status"],
+                fields: [
+                  "id (PK)",
+                  "author_id → user",
+                  "content",
+                  "media_urls[]",
+                  "hashtags[]",
+                  "status / scheduled_at",
+                  "pinned",
+                  "moderation_status",
+                ],
               },
               {
                 name: "nuvtra_comment",
@@ -448,15 +548,19 @@ return NextResponse.json({ url: blob.url });`,
               },
               {
                 name: "nuvtra_notification",
-                fields: ["id (PK)", "user_id → user", "type", "post_id", "is_read", "partial unique indexes"],
+                fields: ["id (PK)", "user_id → user", "type: LIKE|COMMENT|FOLLOW|MENTION|MESSAGE", "post_id", "is_read", "partial unique indexes"],
               },
               {
                 name: "nuvtra_collection",
                 fields: ["id (PK)", "user_id → user", "name", "unique(user_id, name)"],
               },
               {
+                name: "nuvtra_collection_post",
+                fields: ["collection_id → collection", "post_id → post"],
+              },
+              {
                 name: "nuvtra_story",
-                fields: ["id (PK)", "author_id → user", "image_url", "expires_at"],
+                fields: ["id (PK)", "author_id → user", "image_url", "caption", "expires_at"],
               },
               {
                 name: "nuvtra_message",
@@ -470,6 +574,11 @@ return NextResponse.json({ url: blob.url });`,
                 name: "nuvtra_block",
                 fields: ["id (PK)", "blocker_id → user", "blocked_id → user", "unique(blocker, blocked)"],
               },
+              {
+                name: "nuvtra_post_view / profile_view",
+                note: "deduplicated per viewer; powers Creator Studio",
+                fields: ["id (PK)", "viewer_id → user", "post_id / profile_id", "created_at"],
+              },
             ],
             relationships: [
               { from: "nuvtra_user", to: "nuvtra_post", label: "authors (1 → many)" },
@@ -479,26 +588,28 @@ return NextResponse.json({ url: blob.url });`,
               { from: "nuvtra_user", to: "nuvtra_saved_post", label: "saves posts (1 → many)" },
               { from: "nuvtra_user", to: "nuvtra_notification", label: "receives (1 → many)" },
               { from: "nuvtra_user", to: "nuvtra_collection", label: "owns (1 → many)" },
-              { from: "nuvtra_collection", to: "nuvtra_saved_post", label: "organizes via collection_post" },
+              { from: "nuvtra_collection", to: "nuvtra_collection_post", label: "organizes saved posts (1 → many)" },
+              { from: "nuvtra_post", to: "nuvtra_collection_post", label: "appears in (1 → many)" },
               { from: "nuvtra_user", to: "nuvtra_message", label: "sends / receives (1 → many)" },
               { from: "nuvtra_user", to: "nuvtra_block", label: "blocks (1 → many)" },
               { from: "nuvtra_user", to: "nuvtra_report", label: "files (1 → many)" },
+              { from: "nuvtra_user", to: "nuvtra_post_view", label: "views posts (1 → many)" },
             ],
           },
         },
         {
           type: "table",
           caption:
-            "API route groups selected from the 55 route handlers in src/app/api.",
+            "API route groups selected from the 57 route handlers in src/app/api.",
           headers: ["Route group", "Endpoints"],
           rows: [
             ["Auth & accounts", "/api/auth/[...all], /api/users/* (get, update, delete, export, posts, follows)"],
             ["Posts", "/api/posts/* (create, update, delete, get, feed, detail, pin, publish, save, saved, trending, view)"],
-            ["Interactions", "/api/comments/*, /api/like/*, /api/follow/*, /api/followers/*, /api/following/*"],
-            ["Content", "/api/messages/*, /api/stories/*, /api/collections/*, /api/notifications/*"],
-            ["Discovery & safety", "/api/search/*, /api/reports, /api/blocks, /api/profile/*"],
+            ["Interactions", "/api/comments/*, /api/like/*, /api/follow/*, /api/followers/*, /api/following/*, /api/follow/suggestions"],
+            ["Content & messaging", "/api/messages/*, /api/stories/*, /api/collections/*, /api/notifications/* (get, mark-read, mark-all-read, stream)"],
+            ["Discovery & safety", "/api/search/*, /api/reports, /api/blocks, /api/profile/view"],
             ["Admin & creator", "/api/admin/* (overview, reports, moderate, users, db-monitor), /api/creator/analytics"],
-            ["Uploads", "/api/upload"],
+            ["Uploads & cron", "/api/upload, /api/cron/publish-scheduled"],
           ],
         },
       ],
@@ -513,7 +624,7 @@ return NextResponse.json({ url: blob.url });`,
           cards: [
             {
               title: "Testing strategy",
-              body: "Vitest unit tests cover cursor encoding, hashtag and mention extraction, upload validation, middleware behavior, validation schemas, the database monitor, and React interaction components. Integration tests exercise access control, admin features, creator features, safety features, security features, social features, and social routes against PostgreSQL. A Playwright spec covers end-to-end flows.",
+              body: "Vitest unit tests cover cursor encoding, hashtag and mention extraction, upload validation, middleware behavior, validation schemas, post DTOs, visibility rules, the database monitor, and React interaction components. Integration tests exercise access control, admin features, creator features, safety features, security features, social features, and social routes against PostgreSQL. A Playwright spec covers end-to-end flows.",
             },
             {
               title: "Error handling",
@@ -521,15 +632,15 @@ return NextResponse.json({ url: blob.url });`,
             },
             {
               title: "Security",
-              body: "Session-derived identity, CSRF/origin checks on mutating API requests, database-backed rate limits, magic-byte image validation with re-encoding, session-token stripping from auth JSON, explicit public-user DTOs, and block/private-account gating across features.",
+              body: "Session-derived identity, CSRF/origin checks on mutating API requests, database-backed rate limits, magic-byte image validation with re-encoding, session-token stripping from auth JSON, synthetic internal emails for handles, explicit public-user DTOs, and block/private-account gating across features.",
             },
             {
               title: "Performance",
-              body: "Keyset pagination with capped limits, composite and partial indexes for feeds, comments, notifications, and relationships, GIN/trigram indexes for hashtag search, aggregated counts, cached public profiles with tag invalidation, and Next.js image delivery with responsive sizes and lazy loading.",
+              body: "Keyset pagination with capped limits, composite and partial indexes for feeds, comments, notifications, and relationships, GIN/trigram indexes for user/post search and hashtags, aggregated counts, cached public profiles with tag invalidation, and Next.js image delivery with responsive sizes and lazy loading.",
             },
             {
-              title: "Observability",
-              body: "An admin database query monitor records normalized query shapes without parameter values, and the app includes loading and error boundaries plus CI checks (unit, integration, E2E, build).",
+              title: "Observability & offline shell",
+              body: "An admin database query monitor records normalized query shapes without parameter values, the app includes loading and error boundaries, and CI checks unit, integration, E2E, and build steps. A production service worker caches the app shell and static assets for offline fallbacks; API data is not cached offline.",
             },
           ],
         },
@@ -543,10 +654,45 @@ return NextResponse.json({ url: blob.url });`,
         {
           type: "bullets",
           items: [
-            "Shipped breadth without microservices: 14 pages, 55 API route handlers, and 19 database tables across 12 migrations in one Next.js application, deployed on Vercel with Neon PostgreSQL and Vercel Blob.",
-            "Implemented the product's privacy and safety surface from the start — blocks, private accounts, reports, moderation statuses, soft deletion, admin roles, and audit-friendly ownership checks — instead of bolting them on later.",
+            "Shipped breadth without microservices: 14 App Router pages, 57 API route handlers, and 19 database tables across 12 migrations in one Next.js application, deployed on Vercel with Neon PostgreSQL and Vercel Blob.",
+            "Implemented the product's privacy and safety surface from the start — read-only guest browsing, blocks, private accounts, reports, moderation statuses, soft deletion, admin roles, and audit-friendly ownership checks — instead of bolting them on later.",
             "Built test coverage across unit, integration, and end-to-end layers and wired deployment gating to CI checks.",
           ],
+        },
+        {
+          type: "images",
+          images: [
+            {
+              src: "/ss/nuvtra-creator.webp",
+              alt: "Nuvtra Creator Studio dashboard in Romanian showing totals for followers, profile views, post views, likes, comments, saves, published posts, engagement rate, a 14-day audience growth chart, and per-post analytics rows.",
+              caption:
+                "Creator Studio aggregates unique views, likes, comments, bookmarks, and a 14-day audience chart from the viewer and interaction tables.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: "/ss/nuvtra-guest.webp",
+              alt: "Nuvtra guest feed in Romanian with a read-only visitor banner, sign-in and create-account buttons, trending topics, follow suggestions, and public posts.",
+              caption:
+                "Visitors land in a read-only guest feed with clear sign-in prompts; public posts and profiles stay browsable while mutations require an account.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: "/ss/nuvtra-post.webp",
+              alt: "Nuvtra post detail page showing a post, comment composer, and a comment from Maya Popescu.",
+              caption:
+                "Post detail pages show the post, like/comment counts, and an authenticated comment thread.",
+              width: 1600,
+              height: 900,
+            },
+          ],
+        },
+        {
+          type: "callout",
+          title: "Exploring the live demo",
+          tone: "info",
+          body: "The live site opens on the public feed in read-only guest mode, so posts, profiles, and search can be inspected without an account. Creating an account needs only a handle, display name, country, and password — no email address — which unlocks posting, liking, commenting, following, messaging, and Creator Studio.",
         },
         {
           type: "cards",
@@ -557,20 +703,7 @@ return NextResponse.json({ url: blob.url });`,
             },
             {
               title: "What I would improve next",
-              body: "Move scheduled-post publishing to a background job instead of lazy publication during reads; add real-time messaging and notifications or a job-backed push channel; add automated accessibility testing; and provide English/Romanian localization for the interface.",
-            },
-          ],
-        },
-        {
-          type: "images",
-          images: [
-            {
-              src: "/ss/nuvtra-ss.png",
-              alt: "Development screenshot of the Nuvtra feed showing the post composer, a post with an image, likes and comments, and a notifications panel.",
-              caption:
-                "Development screenshot of the authenticated feed: post composer, post interactions, and notifications panel (Romanian UI, sample data from development).",
-              width: 1870,
-              height: 900,
+              body: "Add email/password reset and OAuth so accounts are recoverable, move direct messages and notifications to a real-time transport, build UI for reports/blocks and draft/scheduled composition, add automated accessibility testing, and provide English/Romanian localization for the interface.",
             },
           ],
         },

@@ -1,0 +1,104 @@
+---
+import Icon from "../Icon.astro";
+import { profile } from "../../data/profile";
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-heading"
+  class="relative overflow-clip bg-background pb-20 pt-20 md:pb-28"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+  >
+    <img
+      src="/Logo-light.svg"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      width="400"
+      height="470"
+      class="pointer-events-none absolute right-0 top-1/2 max-w-none -translate-y-1/2 translate-x-1/4 select-none opacity-10 grayscale dark:hidden"
+    />
+    <img
+      src="/Logo-dark.svg"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      width="400"
+      height="470"
+      class="pointer-events-none absolute right-0 top-1/2 hidden max-w-none -translate-y-1/2 translate-x-1/4 select-none opacity-10 grayscale dark:block"
+    />
+  </div>
+
+  <div class="container relative z-10 mx-auto px-6">
+    <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+      <div class="mb-5 flex items-center gap-3">
+        <span aria-hidden="true" class="h-[2px] w-10 bg-brand-primary/60"
+        ></span>
+        <span class="eyebrow">Let's talk</span>
+        <span aria-hidden="true" class="h-[2px] w-10 bg-brand-primary/60"
+        ></span>
+      </div>
+
+      <h2
+        id="contact-heading"
+        class="font-montserrat text-4xl font-bold text-foreground sm:text-5xl md:text-6xl"
+      >
+        Open to full-stack opportunities
+      </h2>
+
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary">
+        I'm looking for full-stack developer roles where I can own features from
+        database to interface. If my work fits your team, send me an email or
+        reach out on LinkedIn.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href={`mailto:${profile.email}`} class="btn-primary">
+          <Icon name="mail" class="h-4 w-4" />
+          Email me
+        </a>
+        <a
+          href={profile.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline"
+        >
+          <Icon name="linkedin" class="h-4 w-4" />
+          LinkedIn
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a
+          href={profile.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline"
+        >
+          <Icon name="github" class="h-4 w-4" />
+          GitHub
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+
+      <div
+        class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-text-secondary"
+      >
+        <a
+          href={`mailto:${profile.email}`}
+          class="rounded-md underline decoration-brand-primary/50 underline-offset-4 hover:text-brand-text"
+        >
+          {profile.email}
+        </a>
+        <a
+          href="/resume"
+          class="inline-flex items-center gap-1.5 rounded-md font-semibold text-brand-text underline decoration-brand-primary/50 underline-offset-4 hover:decoration-brand-primary"
+        >
+          View resume
+          <Icon name="file-text" class="h-3.5 w-3.5" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,162 @@
+---
+import CodeIcon from "../CodeIcon.astro";
+import Icon from "../Icon.astro";
+import ProjectCard from "../ProjectCard.astro";
+import {
+  clientProjects,
+  flagshipProject,
+  otherPersonalProjects,
+} from "../../data/projects";
+import { profile } from "../../data/profile";
+---
+
+<section
+  id="projects"
+  aria-labelledby="projects-heading"
+  class="relative overflow-clip border-b-2 border-background-tertiary bg-background pb-16 pt-20 md:pb-24"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-0 flex items-center justify-center opacity-70"
+  >
+    <CodeIcon
+      width={200}
+      height={290}
+      class="pointer-events-none"
+      style="color: var(--background-tertiary); transform: scale(900%);"
+    />
+  </div>
+
+  <div class="container relative z-10 mx-auto px-6">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow justify-center">Selected work</p>
+      <h2
+        id="projects-heading"
+        class="mt-3 font-montserrat text-4xl font-bold text-foreground sm:text-5xl md:text-6xl"
+      >
+        Projects
+      </h2>
+      <p class="mt-4 font-montserrat text-lg text-text-secondary md:text-xl">
+        Personal full-stack products I designed and built end to end, plus paid
+        websites delivered for real client businesses — each backed by a
+        detailed case study.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-6xl">
+      <div
+        class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div>
+          <p class="eyebrow">
+            <Icon name="sparkles" class="h-4 w-4" />
+            Personal projects
+          </p>
+          <h3
+            class="mt-2 font-montserrat text-2xl font-bold text-foreground sm:text-3xl"
+          >
+            Products I designed and built independently
+          </h3>
+        </div>
+        <p
+          class="max-w-md text-sm leading-relaxed text-text-secondary sm:text-right"
+        >
+          Full-stack applications covering real-time collaboration, relational
+          data modelling, authentication, and browser-native image processing.
+        </p>
+      </div>
+
+      {
+        flagshipProject && (
+          <div class="mt-7">
+            <ProjectCard project={flagshipProject} variant="flagship" />
+          </div>
+        )
+      }
+
+      {
+        otherPersonalProjects.length > 0 && (
+          <div class="mt-7 grid gap-7 lg:grid-cols-2">
+            {otherPersonalProjects.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="mx-auto mt-14 max-w-6xl">
+      <div
+        class="rounded-3xl border border-brand-primary/30 bg-surface p-6 shadow-lg shadow-brand-primary/10 backdrop-blur-md sm:p-8 md:p-10"
+      >
+        <div
+          class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between"
+        >
+          <div>
+            <p class="eyebrow">
+              <Icon name="briefcase" class="h-4 w-4" />
+              Paid client work
+            </p>
+            <h3
+              class="mt-2 font-montserrat text-2xl font-bold text-foreground sm:text-3xl"
+            >
+              Client Work
+            </h3>
+            <p class="mt-3 max-w-2xl leading-relaxed text-text-secondary">
+              Selected client projects — real business requirements, content and
+              SEO migrations, delivered as production websites.
+            </p>
+          </div>
+          <p
+            class="inline-flex w-fit items-center gap-2 rounded-full border border-brand-primary/40 bg-background px-3 py-1.5 font-montserrat text-xs font-bold uppercase tracking-wider text-brand-text"
+          >
+            Paid Client Projects
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-7 lg:grid-cols-2">
+          {clientProjects.map((project) => <ProjectCard project={project} />)}
+        </div>
+
+        <p class="mt-6 text-sm leading-relaxed text-text-secondary">
+          Client source code is private and not published publicly; each case
+          study links to the verified live website and documents the delivered
+          scope.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 flex justify-center">
+      <a
+        href={profile.links.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline"
+      >
+        More projects on GitHub
+        <Icon name="external-link" class="h-4 w-4" />
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+
+    <p
+      class="mx-auto mt-6 max-w-2xl text-center text-sm text-text-secondary"
+    >
+      Looking for something specific?{" "}
+      <a
+        href="/#contact"
+        class="font-semibold text-brand-text underline decoration-brand-primary/60 underline-offset-4 hover:decoration-brand-primary"
+      >
+        Get in touch
+      </a>{" "}
+      or view the{" "}
+      <a
+        href="/resume"
+        class="font-semibold text-brand-text underline decoration-brand-primary/60 underline-offset-4 hover:decoration-brand-primary"
+      >
+        resume
+      </a>
+      .
+    </p>
+  </div>
+</section>

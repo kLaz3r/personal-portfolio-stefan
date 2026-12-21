@@ -1,0 +1,198 @@
+---
+import DiagramFrame from "./DiagramFrame.astro";
+import type { Diagram } from "../data/projects/types";
+
+interface Props {
+  diagram: Diagram;
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+  diagram.kind === "architecture" ? (
+    <DiagramFrame
+      title={diagram.title}
+      caption={diagram.caption}
+      summary={diagram.summary}
+    >
+      <div class="flex flex-col items-stretch gap-2 xl:flex-row xl:items-stretch">
+        {diagram.columns.map((column, index) => (
+          <Fragment>
+            <div class="min-w-0 flex-1 rounded-xl border border-background-tertiary bg-background/70 p-3 md:p-4">
+              <div class="mb-3 border-b border-brand-primary/30 pb-2">
+                <h4 class="font-montserrat text-xs font-bold uppercase tracking-wider text-brand-text md:text-sm">
+                  {column.title}
+                </h4>
+                {column.subtitle && (
+                  <p class="mt-0.5 text-xs text-text-secondary">
+                    {column.subtitle}
+                  </p>
+                )}
+              </div>
+              <ul class="space-y-3">
+                {column.nodes.map((node) => (
+                  <li class="rounded-lg border border-brand-primary/25 bg-surface-strong p-3 shadow-sm">
+                    <p class="font-montserrat text-sm font-bold text-foreground">
+                      {node.title}
+                    </p>
+                    {node.detail && (
+                      <p class="mt-1 text-xs leading-relaxed text-text-secondary">
+                        {node.detail}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {index < diagram.columns.length - 1 && (
+              <div
+                aria-hidden="true"
+                class="flex shrink-0 items-center justify-center py-1 text-2xl font-bold text-brand-text xl:py-0"
+              >
+                <span class="xl:hidden">↓</span>
+                <span class="hidden xl:inline">→</span>
+              </div>
+            )}
+          </Fragment>
+        ))}
+      </div>
+
+      <div class="mt-5 rounded-xl border border-background-tertiary bg-background/70 p-4">
+        <h4 class="font-montserrat text-sm font-bold uppercase tracking-wider text-brand-text">
+          Data flow
+        </h4>
+        <ol class="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-text-secondary marker:font-bold marker:text-brand-text">
+          {diagram.flows.map((flow) => (
+            <li>{flow}</li>
+          ))}
+        </ol>
+      </div>
+    </DiagramFrame>
+  ) : diagram.kind === "flow" ? (
+    <DiagramFrame
+      title={diagram.title}
+      caption={diagram.caption}
+      summary={diagram.summary}
+    >
+      <ol class="space-y-3">
+        {diagram.steps.map((step, index) => (
+          <li class="flex gap-3 md:gap-4">
+            <div class="flex flex-col items-center">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand-primary bg-brand-primary font-montserrat text-sm font-bold text-[#141414]">
+                {index + 1}
+              </span>
+              {index < diagram.steps.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  class="mt-1 w-0.5 flex-1 bg-brand-primary/40"
+                />
+              )}
+            </div>
+            <div class="mb-1 flex-1 rounded-xl border border-brand-primary/25 bg-surface-strong p-3.5 md:p-4">
+              <p class="font-montserrat text-sm font-bold text-foreground md:text-base">
+                {step.label}
+              </p>
+              <p class="mt-1 text-sm leading-relaxed text-text-secondary">
+                {step.detail}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </DiagramFrame>
+  ) : diagram.kind === "sequence" ? (
+    <DiagramFrame
+      title={diagram.title}
+      caption={diagram.caption}
+      summary={diagram.summary}
+    >
+      <div class="mb-4 flex flex-wrap gap-2" aria-label="Participants">
+        {diagram.actors.map((actor) => (
+          <span class="rounded-full border border-brand-primary/40 bg-background px-3 py-1 font-montserrat text-xs font-bold text-foreground md:text-sm">
+            {actor}
+          </span>
+        ))}
+      </div>
+      <ol class="space-y-2.5">
+        {diagram.messages.map((message) => (
+          <li class="flex items-start gap-3 rounded-xl border border-background-tertiary bg-background/70 p-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-brand-primary/60 bg-background font-montserrat text-xs font-bold text-brand-text">
+              {message.step}
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-montserrat text-sm font-bold text-foreground">
+                <span>{message.from}</span>
+                <span aria-hidden="true" class="text-brand-text">
+                  →
+                </span>
+                <span class="sr-only">to</span>
+                <span>{message.to}</span>
+                {message.response && (
+                  <span class="rounded-full border border-brand-primary/40 bg-brand-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-text">
+                    response
+                  </span>
+                )}
+              </p>
+              <p class="mt-1 text-sm leading-relaxed text-text-secondary">
+                {message.label}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </DiagramFrame>
+  ) : (
+    <DiagramFrame
+      title={diagram.title}
+      caption={diagram.caption}
+      summary={diagram.summary}
+    >
+      <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {diagram.entities.map((entity) => (
+          <div class="overflow-hidden rounded-xl border border-brand-primary/30 bg-surface-strong">
+            <div class="border-b border-brand-primary/25 bg-brand-primary/10 px-3 py-2">
+              <p class="break-words font-montserrat text-sm font-bold text-foreground">
+                {entity.name}
+              </p>
+              {entity.note && (
+                <p class="text-xs text-text-secondary">{entity.note}</p>
+              )}
+            </div>
+            <ul class="space-y-1 px-3 py-2.5 text-xs leading-relaxed text-text-secondary">
+              {entity.fields.map((field) => (
+                <li class="break-words">{field}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      {diagram.relationships.length > 0 && (
+        <div class="mt-5 rounded-xl border border-background-tertiary bg-background/70 p-4">
+          <h4 class="font-montserrat text-sm font-bold uppercase tracking-wider text-brand-text">
+            Relationships
+          </h4>
+          <ul class="mt-2 grid gap-2 text-sm text-text-secondary md:grid-cols-2">
+            {diagram.relationships.map((relationship) => (
+              <li class="break-words rounded-lg border border-background-tertiary bg-surface-strong px-3 py-2">
+                <span class="font-semibold text-foreground">
+                  {relationship.from}
+                </span>{" "}
+                <span aria-hidden="true" class="text-brand-text">
+                  →
+                </span>{" "}
+                <span class="font-semibold text-foreground">
+                  {relationship.to}
+                </span>
+                <span class="block text-xs text-text-secondary">
+                  {relationship.label}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </DiagramFrame>
+  )
+}

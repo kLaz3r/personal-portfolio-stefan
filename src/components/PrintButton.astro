@@ -1,0 +1,20 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<button
+  type="button"
+  data-print-button
+  class="btn-primary no-print px-5 py-2.5 text-sm"
+>
+  <Icon name="printer" class="h-4 w-4" />
+  Print / Save as PDF
+</button>
+
+<script>
+  (function () {
+    document.querySelector("[data-print-button]")?.addEventListener("click", () => {
+      window.print();
+    });
+  })();
+</script>

@@ -1,0 +1,40 @@
+---
+---
+
+<div
+  aria-hidden="true"
+  class="no-print pointer-events-none fixed left-0 top-0 z-[60] h-1 w-full overflow-clip bg-background-tertiary"
+>
+  <div
+    class="h-full bg-brand-primary"
+    style="width: 0%"
+    data-scroll-bar
+  ></div>
+</div>
+
+<script>
+  (function () {
+    const bar = document.querySelector<HTMLDivElement>("[data-scroll-bar]");
+    if (!bar) return;
+    const barElement = bar;
+
+    function onScroll() {
+      const maxHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      if (maxHeight <= 0) {
+        barElement.style.width = "0%";
+        return;
+      }
+      const scroll = Math.min(
+        100,
+        Math.max(0, (document.documentElement.scrollTop / maxHeight) * 100),
+      );
+      barElement.style.width = `${scroll}%`;
+    }
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+  })();
+</script>

@@ -1,0 +1,375 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CaseStudySectionView from "../../components/CaseStudySectionView.astro";
+import Icon from "../../components/Icon.astro";
+import ProjectImage from "../../components/ProjectImage.astro";
+import ProjectNavigation from "../../components/ProjectNavigation.astro";
+import {
+  getAdjacentProjects,
+  getLiveLinkLabel,
+  getProjectCategoryLabel,
+  projects,
+  type Project,
+} from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { previous, next } = getAdjacentProjects(project.slug);
+
+const ogImage = project.cover.unoptimized
+  ? {
+      url: "/og-image.png",
+      width: 1200,
+      height: 630,
+      alt: `${project.name} — case study by Stefan Nasturas`,
+    }
+  : {
+      url: project.cover.src,
+      width: project.cover.width,
+      height: project.cover.height,
+      alt: project.cover.alt,
+    };
+
+const title = `${project.name} — Case Study`;
+---
+
+<Layout
+  title={`${title} | Stefan Nasturas`}
+  description={project.summary}
+  canonical={`/projects/${project.slug}`}
+  ogTitle={`${title} | Stefan Nasturas`}
+  ogDescription={project.summary}
+  ogType="article"
+  ogUrl={`/projects/${project.slug}`}
+  ogImage={ogImage}
+  twitterTitle={`${title} | Stefan Nasturas`}
+  twitterDescription={project.summary}
+  twitterImage={ogImage.url}
+>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={project.cover.src}
+  />
+  <article class="pb-20">
+    <header
+      class="border-b-2 border-background-tertiary bg-background pt-24 md:pt-28"
+    >
+      <div class="mx-auto max-w-6xl px-6 py-10 md:py-14">
+        <a
+          href="/#projects"
+          class="inline-flex items-center gap-2 rounded-md font-montserrat text-sm font-semibold text-text-secondary transition-colors hover:text-brand-text"
+        >
+          <Icon name="arrow-left" class="h-4 w-4" />
+          Back to projects
+        </a>
+
+        <div
+          class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-montserrat text-sm"
+        >
+          <span
+            class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${
+              project.category === "client"
+                ? "border-brand-primary/60 bg-background-tertiary text-foreground"
+                : "border-brand-primary bg-brand-primary text-[#141414]"
+            }`}
+          >
+            {getProjectCategoryLabel(project)}
+          </span>
+          <span aria-hidden="true" class="text-text-secondary">·</span>
+          <span class="eyebrow">Case study</span>
+          <span aria-hidden="true" class="text-text-secondary">·</span>
+          <span class="font-semibold text-foreground">{project.status}</span>
+          <span aria-hidden="true" class="text-text-secondary">·</span>
+          <span class="text-text-secondary">{project.timeframe}</span>
+        </div>
+
+        <h1
+          class="mt-3 font-montserrat text-4xl font-bold leading-tight text-foreground sm:text-5xl md:text-7xl"
+        >
+          {project.name}
+        </h1>
+        <p
+          class="mt-5 max-w-3xl text-lg leading-relaxed text-text-secondary md:text-xl"
+        >
+          {project.summary}
+        </p>
+
+        <dl class="mt-6 grid gap-3 text-sm sm:grid-cols-3">
+          <div>
+            <dt class="font-montserrat font-bold text-foreground">Role</dt>
+            <dd class="mt-0.5 text-text-secondary">{project.role}</dd>
+          </div>
+          <div>
+            <dt class="font-montserrat font-bold text-foreground">Timeframe</dt>
+            <dd class="mt-0.5 text-text-secondary">{project.timeframe}</dd>
+          </div>
+          <div>
+            <dt class="font-montserrat font-bold text-foreground">Status</dt>
+            <dd class="mt-0.5 text-text-secondary">{project.status}</dd>
+          </div>
+        </dl>
+        {
+          project.statusDetail && (
+            <p class="mt-3 max-w-3xl text-sm leading-relaxed text-text-secondary">
+              {project.statusDetail}
+            </p>
+          )
+        }
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          {
+            project.links.live && (
+              <a
+                href={project.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >
+                {getLiveLinkLabel(project)}
+                <Icon name="external-link" class="h-4 w-4" />
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            )
+          }
+          {
+            project.links.repo && (
+              <a
+                href={project.links.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+              >
+                <Icon name="github" class="h-4 w-4" />
+                Source code
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            )
+          }
+          {
+            project.links.additional?.map((link) => (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-small"
+              >
+                {link.label}
+                <Icon name="external-link" class="h-3.5 w-3.5" />
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))
+          }
+        </div>
+
+        <dl class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            project.quickFacts.map((fact) => (
+              <div class="rounded-2xl border border-brand-primary/25 bg-surface p-4">
+                <dt class="font-montserrat text-xs font-bold uppercase tracking-wider text-brand-text">
+                  {fact.label}
+                </dt>
+                <dd class="mt-1.5 text-sm leading-snug text-foreground">
+                  {fact.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-6 pb-10">
+        <figure
+          class="overflow-hidden rounded-2xl border border-brand-primary/40 bg-background-tertiary shadow-lg shadow-brand-primary/10"
+        >
+          <ProjectImage
+            image={project.cover}
+            sizes="(max-width: 1200px) 100vw, 1152px"
+            priority
+            class="h-auto w-full"
+          />
+          <figcaption
+            class="border-t border-brand-primary/20 bg-surface px-4 py-3 text-xs leading-relaxed text-text-secondary md:text-sm"
+          >
+            {project.cover.caption}
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div
+      class="mx-auto grid max-w-6xl gap-10 px-6 pt-12 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-14"
+    >
+      <div class="min-w-0">
+        <nav
+          aria-label="Case study sections"
+          class="mb-10 rounded-2xl border border-brand-primary/25 bg-surface p-5 lg:hidden"
+        >
+          <p
+            class="font-montserrat text-sm font-bold uppercase tracking-wider text-brand-text"
+          >
+            On this page
+          </p>
+          <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+            {
+              project.sections.map((section) => (
+                <li>
+                  <a
+                    href={`#${section.id}`}
+                    class="block rounded-md py-1 text-sm font-medium text-text-secondary hover:text-brand-text"
+                  >
+                    {section.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="space-y-14">
+          {
+            project.sections.map((section) => (
+              <CaseStudySectionView section={section} />
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="space-y-5 self-start lg:sticky lg:top-28">
+        <nav
+          aria-label="Case study sections"
+          class="card-surface hidden p-5 lg:block"
+        >
+          <p
+            class="font-montserrat text-sm font-bold uppercase tracking-wider text-brand-text"
+          >
+            On this page
+          </p>
+          <ul
+            class="mt-3 space-y-2 border-l border-background-tertiary pl-3"
+          >
+            {
+              project.sections.map((section) => (
+                <li>
+                  <a
+                    href={`#${section.id}`}
+                    class="block rounded-sm text-sm leading-snug text-text-secondary transition-colors hover:text-brand-text"
+                  >
+                    {section.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="card-surface p-5">
+          <h2 class="font-montserrat text-base font-bold text-foreground">
+            Tech stack
+          </h2>
+          <div class="mt-3 space-y-4">
+            {
+              project.stack.map((group) => (
+                <div>
+                  <h3 class="font-montserrat text-xs font-bold uppercase tracking-wider text-brand-text">
+                    {group.category}
+                  </h3>
+                  <ul class="mt-1.5 flex flex-wrap gap-1.5">
+                    {group.items.map((item) => (
+                      <li class="max-w-full break-words rounded-full border border-brand-primary/25 bg-background px-2.5 py-0.5 text-xs text-foreground">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="card-surface p-5">
+          <h2 class="font-montserrat text-base font-bold text-foreground">
+            Links
+          </h2>
+          <ul class="mt-3 space-y-2 text-sm">
+            {
+              project.links.live && (
+                <li>
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-sm font-semibold text-brand-text underline decoration-brand-primary/50 underline-offset-4 hover:decoration-brand-primary"
+                  >
+                    {getLiveLinkLabel(project)}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              )
+            }
+            {
+              project.links.repo && (
+                <li>
+                  <a
+                    href={project.links.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-sm font-semibold text-brand-text underline decoration-brand-primary/50 underline-offset-4 hover:decoration-brand-primary"
+                  >
+                    Source code
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              )
+            }
+            {
+              project.links.additional?.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-sm font-semibold text-brand-text underline decoration-brand-primary/50 underline-offset-4 hover:decoration-brand-primary"
+                  >
+                    {link.label}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))
+            }
+            {
+              project.links.sourceNote && (
+                <li class="text-xs leading-relaxed text-text-secondary">
+                  {project.links.sourceNote}
+                </li>
+              )
+            }
+            <li>
+              <a
+                href="/#projects"
+                class="inline-flex items-center gap-1.5 rounded-sm font-semibold text-foreground underline decoration-brand-primary/50 underline-offset-4 hover:text-brand-text"
+              >
+                All projects
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-6">
+      <ProjectNavigation previous={previous} next={next} />
+    </div>
+  </article>
+</Layout>

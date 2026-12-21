@@ -1,0 +1,65 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroSection from "../components/home/HeroSection.astro";
+import ProjectsSection from "../components/home/ProjectsSection.astro";
+import SkillsSection from "../components/home/SkillsSection.astro";
+import ExperienceSection from "../components/home/ExperienceSection.astro";
+import AboutSection from "../components/home/AboutSection.astro";
+import ContactSection from "../components/home/ContactSection.astro";
+import { SITE_URL, profile } from "../data/profile";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: SITE_URL,
+  jobTitle: profile.role,
+  email: profile.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bacău",
+    addressCountry: "RO",
+  },
+  sameAs: [profile.links.github, profile.links.linkedin],
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Vasile Alecsandri University of Bacău",
+    },
+  ],
+  knowsAbout: [
+    "Full-stack web development",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "PostgreSQL",
+    "Drizzle ORM",
+    "Node.js",
+    "Astro",
+    "Tailwind CSS",
+  ],
+};
+---
+
+<Layout
+  title="Stefan Nasturas — Full-Stack Developer"
+  description="Portfolio of Stefan Nasturas, a full-stack developer from Bacău, Romania. Case studies of full-stack products built with Next.js, TypeScript, Yjs, and PostgreSQL, plus paid client websites delivered with Astro and Tailwind CSS."
+  canonical="/"
+>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/illustration.svg"
+  />
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  ></script>
+  <HeroSection />
+  <ProjectsSection />
+  <SkillsSection />
+  <ExperienceSection />
+  <AboutSection />
+  <ContactSection />
+</Layout>

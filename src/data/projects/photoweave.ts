@@ -4,23 +4,25 @@ export const photoweave: Project = {
   slug: "photoweave",
   name: "PhotoWeave",
   tagline:
-    "A private, client-side collage editor with layout algorithms, face-aware cropping, Web Worker rendering, and print-ready export.",
+    "A private, client-side collage editor with eight layout algorithms, face-aware cropping, Web Worker rendering, offline PWA support, and print-ready export.",
   summary:
-    "PhotoWeave turns a set of photos into a finished collage in the browser. Users choose layouts, dimensions, spacing, backgrounds, shadows, face-aware cropping, and text overlays, then export full-resolution PNG, JPEG, or WebP files. All image processing and project storage stay on the device.",
+    "PhotoWeave turns a set of photos into a finished collage in the browser. Users choose from 25 templates or eight layout algorithms, tune print or digital dimensions, spacing, backgrounds, borders, shadows, face-aware cropping, and text overlays, then export full-resolution PNG, JPEG, or WebP files. All image processing and project storage stay on the device.",
+  category: "personal",
+  flagship: false,
   featured: true,
   order: 3,
-  role: "Full-stack developer (client architecture, UI, and rendering pipeline)",
+  role: "Frontend engineer — architecture, UI, and rendering pipeline",
   timeframe: "2025 – Present",
   status: "Live demo",
   statusDetail:
-    "Deployed on Vercel as a static-friendly Next.js app with no server database or environment variables required.",
+    "Deployed on Vercel as a client-only Next.js app with a service worker for offline use after the first visit; no server database or environment variables are required.",
   cover: {
-    src: "/ss/photoweave-cover.jpg",
-    alt: "PhotoWeave landing page with the headline 'Your memories. One beautiful collage.' beside a six-photo grid collage preview.",
+    src: "/ss/photoweave-cover.webp",
+    alt: "PhotoWeave collage editor in the Choose a layout step with six sample photos arranged in the Magazine template, a selected-template card, and template library controls.",
     caption:
-      "PhotoWeave landing page and collage preview — screenshot from the project repository.",
-    width: 1400,
-    height: 735,
+      "The PhotoWeave editor: six photos laid out with the Magazine template, with template suggestions, searchable template library, and zoom/fullscreen preview controls. Screenshot from the deployed app.",
+    width: 1600,
+    height: 900,
   },
   tags: [
     "Next.js 15",
@@ -30,12 +32,18 @@ export const photoweave: Project = {
     "MediaPipe",
     "Web Workers",
     "OffscreenCanvas",
+    "PWA",
+  ],
+  highlights: [
+    "All image processing runs locally in the browser — photos never leave the device and no backend is required.",
+    "Eight layout algorithms and 25 templates rendered through a shared Web Worker + OffscreenCanvas pipeline with main-thread fallback.",
+    "Face-aware cropping with self-hosted MediaPipe, IndexedDB projects, service-worker offline support, and full-resolution print export.",
   ],
   quickFacts: [
-    { label: "Type", value: "Client-side creative web application" },
-    { label: "Processing", value: "100% in the browser (Web Worker + Canvas 2D)" },
-    { label: "Backend", value: "None — no database, uploads, or required env vars" },
-    { label: "Export formats", value: "PNG, JPEG, WebP" },
+    { label: "Type", value: "Browser-based photo collage editor (client-only)" },
+    { label: "Processing", value: "100% on-device: Web Worker + OffscreenCanvas + Canvas 2D" },
+    { label: "Layouts", value: "8 layout algorithms, 25 templates, face-aware cropping" },
+    { label: "Backend & storage", value: "None — IndexedDB, JSON projects, self-hosted MediaPipe, offline PWA" },
   ],
   stack: [
     {
@@ -63,12 +71,24 @@ export const photoweave: Project = {
       ],
     },
     {
-      category: "Persistence",
-      items: ["IndexedDB", "JSON project import/export", "localStorage preferences"],
+      category: "Persistence & offline",
+      items: [
+        "IndexedDB",
+        "JSON project import/export",
+        "localStorage preferences",
+        "Service Worker app shell",
+      ],
     },
     {
       category: "Testing & tooling",
-      items: ["Vitest", "Playwright", "ESLint", "Prettier", "pnpm"],
+      items: [
+        "Vitest",
+        "Playwright (Chromium, Firefox, WebKit)",
+        "ESLint",
+        "Prettier",
+        "GitHub Actions + CodeQL",
+        "pnpm",
+      ],
     },
   ],
   links: {
@@ -85,7 +105,20 @@ export const photoweave: Project = {
           type: "paragraphs",
           paragraphs: [
             "Most online collage makers upload photos to a server to render them. That is unnecessary for an editor whose core work — layout, cropping, compositing, and encoding — can run entirely in the browser, and it creates privacy and operating-cost overhead for a simple creative task.",
-            "PhotoWeave explores the opposite model: a collage editor where photos never leave the device. The challenge is to make heavy image work feel responsive on real hardware while still producing full-resolution, print-ready output.",
+            "PhotoWeave explores the opposite model: a collage editor where photos never leave the device. The challenge is to make heavy image work feel responsive on real hardware while still producing full-resolution, print-ready output — and to keep the app usable offline once loaded.",
+          ],
+        },
+        {
+          type: "images",
+          images: [
+            {
+              src: "/ss/photoweave-home.webp",
+              alt: "PhotoWeave landing page with the headline 'Your memories. One beautiful collage.', calls to action, privacy badges, and a six-photo collage preview.",
+              caption:
+                "The landing page explains the local-first model immediately and links into the editor; the hero preview is a live collage built from sample photos.",
+              width: 1600,
+              height: 900,
+            },
           ],
         },
       ],
@@ -99,20 +132,20 @@ export const photoweave: Project = {
           type: "cards",
           cards: [
             {
-              title: "Editor workflow",
-              body: "Drag-and-drop upload, five layout algorithms (masonry, grid, scattered, centered, spiral), templates, print or digital dimensions in pixels or millimetres with DPI, spacing, background colour, shadows, per-image crop and rotation, text overlays, undo/redo, and drag reordering.",
+              title: "Editor workflow & layouts",
+              body: "Drag-and-drop upload, 25 templates across seven categories, eight layout algorithms (masonry, grid, scattered, centered, spiral, scrapbook, editorial, heart), print or digital dimensions in pixels, millimetres, or inches with DPI, spacing, background colour and texture, borders, corner radius, shadows, per-image crop and rotation, captions, text overlays, undo/redo, and drag reordering.",
             },
             {
               title: "Face-aware cropping",
-              body: "Detect faces once per image with MediaPipe and pass face boxes into the collage layout so crops keep people centred when the option is enabled.",
+              body: "Detect faces once per image with MediaPipe and pass face boxes into the collage layout so crops keep people centred when the option is enabled. The detector is loaded on demand and only requires WebGL.",
             },
             {
               title: "Preview and export",
-              body: "Fast WebP previews capped at a 500 px edge, and full-resolution exports to PNG, JPEG, or WebP with progress reporting and cancellation.",
+              body: "Fast WebP previews capped at a 500 px edge; full-resolution exports to PNG, JPEG, or WebP with export presets (social media, phone wallpaper, A4/A3 print, 4×6, 8×10, custom dimensions), quality control, progress reporting, and cancellation.",
             },
             {
-              title: "Local-first projects",
-              body: "Save and reload the current project in IndexedDB or export/import it as a JSON file with embedded photos; keep template favourites, recents, style presets, and theme in localStorage.",
+              title: "Local-first projects & offline",
+              body: "Save and reload the current project in IndexedDB or export/import it as a JSON file with embedded photos; keep template favourites, recents, style presets, and theme in localStorage; cache the app shell with a service worker so the editor keeps working offline.",
             },
             {
               title: "Not part of this version",
@@ -130,9 +163,22 @@ export const photoweave: Project = {
         {
           type: "paragraphs",
           paragraphs: [
-            "The landing page explains the product and links into the /collage editor. There, a user drops in photos, picks a layout and output size, and sees a live preview while adjusting spacing, background, borders, shadows, text overlays, and individual crops.",
+            "The landing page explains the product and links into the /collage editor. There, a user drops in photos or loads a six-photo sample set, then moves through four guided steps: upload, choose a layout, customize, and export. The live preview updates while adjusting spacing, background, texture, borders, radius, shadows, text overlays, and individual crops.",
             "Because fallback paths matter, the same rendering pipeline produces both the small preview and the full-resolution export. When OffscreenCanvas is available, rendering runs in a Web Worker and reports progress back to the UI; otherwise the work falls back to the main thread without changing the output logic.",
-            "Projects stay local. The user can save the current state to IndexedDB or download a JSON project file and import it later; exported images are encoded client-side and downloaded directly from the browser.",
+            "Projects stay local. The user can save the current state to IndexedDB or download a JSON project file and import it later; exported images are encoded client-side and downloaded directly from the browser. After the first production visit, a service worker caches the app shell and runtime assets for offline use.",
+          ],
+        },
+        {
+          type: "images",
+          images: [
+            {
+              src: "/ss/photoweave-upload.webp",
+              alt: "PhotoWeave editor upload step showing six loaded sample photos in a preview grid and controls for adding more photos, sorting, or clearing them.",
+              caption:
+                "Step 1 — Upload photos: images are decoded and downscaled locally, tracked as ImageBitmaps, and can be reordered, sorted by date, shuffled, or removed.",
+              width: 1600,
+              height: 900,
+            },
           ],
         },
         {
@@ -144,12 +190,12 @@ export const photoweave: Project = {
             caption:
               "Simplified rendering workflow shared by previews and full-resolution exports.",
             summary:
-              "Uploaded photos are decoded and, when enabled, analysed once for face boxes on the main thread. The layout algorithm places image blocks and the canvas pipeline composites background, crops, shadows, and text. Rendering runs in a worker with OffscreenCanvas when available, falling back to the main thread; previews cap the edge at 500 px, exports render at full resolution and return a downloadable PNG, JPEG, or WebP.",
+              "Uploaded photos are decoded and, when enabled, analysed once for face boxes on the main thread. The layout algorithm places image blocks and the canvas pipeline composites background, crops, shadows, borders, and text. Rendering runs in a worker with OffscreenCanvas when available, falling back to the main thread; previews cap the edge at 500 px, exports render at full resolution, and output is encoded as PNG, JPEG, or WebP.",
             steps: [
               {
                 label: "Upload and decode",
                 detail:
-                  "react-dropzone accepts images, upload utilities validate files, and decoded ImageBitmaps are tracked so they can be closed when removed.",
+                  "react-dropzone accepts images, upload utilities validate files, and decoded ImageBitmaps are downscaled and tracked so they can be closed when removed.",
               },
               {
                 label: "Detect faces once",
@@ -159,17 +205,17 @@ export const photoweave: Project = {
               {
                 label: "Configure and lay out",
                 detail:
-                  "The selected algorithm (masonry, grid, scattered, centered, or spiral) packs image blocks using the chosen dimensions, spacing, and face-aware crop data.",
+                  "The selected template or algorithm (masonry, grid, scattered, centered, spiral, scrapbook, editorial, heart) packs image blocks using the chosen dimensions, spacing, and face-aware crop data.",
               },
               {
                 label: "Render preview or export",
                 detail:
-                  "The collage is composited onto a canvas: background, cropped/rotated images, shadows, and text overlays. Previews use a 500 px max edge and WebP; exports render at full resolution with progress and AbortSignal cancellation.",
+                  "The collage is composited onto a canvas: background, texture, cropped/rotated images, borders, shadows, and text overlays. Previews use a 500 px max edge and WebP; exports render at full resolution with progress and AbortSignal cancellation.",
               },
               {
                 label: "Save or download",
                 detail:
-                  "The browser downloads the encoded image, or the project is stored in IndexedDB / exported as JSON with embedded photos.",
+                  "The browser downloads the encoded image, or the project is stored in IndexedDB / exported as JSON with embedded photos. The service worker serves the app shell when offline.",
               },
             ],
           },
@@ -188,9 +234,9 @@ export const photoweave: Project = {
             id: "photoweave-architecture",
             title: "System architecture",
             caption:
-              "Simplified client-side architecture: Next.js pages and React editor on the main thread, a Web Worker for canvas rendering, browser storage, and self-hosted MediaPipe assets.",
+              "Simplified client-side architecture: Next.js pages and React editor on the main thread, a Web Worker for canvas rendering, browser storage, a service worker for offline use, and self-hosted MediaPipe assets.",
             summary:
-              "There is no application server, API, or database. The Next.js app serves pages and static assets; the browser performs face detection on the main thread, renders collages in a Web Worker with OffscreenCanvas (or main-thread fallback), and stores projects in IndexedDB or JSON files. MediaPipe runtime files, WASM loaders, and the face model are self-hosted under public/mediapipe, so no third-party CDN requests are made.",
+              "There is no application server, API, or database. The Next.js app serves pages and static assets; the browser performs face detection on the main thread, renders collages in a Web Worker with OffscreenCanvas (or main-thread fallback), stores projects in IndexedDB or JSON files, and caches the app shell in a service worker. MediaPipe runtime files, WASM loaders, and the face model are self-hosted under public/mediapipe, so no third-party CDN requests are made.",
             columns: [
               {
                 title: "Main thread",
@@ -198,12 +244,12 @@ export const photoweave: Project = {
                 nodes: [
                   {
                     title: "Next.js App Router pages",
-                    detail: "Landing, /collage editor, /about",
+                    detail: "Landing, /collage editor, /about, /privacy, /terms",
                   },
                   {
                     title: "Editor state",
                     detail:
-                      "useCollage, useUndoRedo, Zustand theme, template preferences in localStorage",
+                      "useCollage orchestrates useImageLoader, usePreviewRenderer, useCollageExport, useUndoRedo, useFaceDetector and template preferences",
                   },
                   {
                     title: "Upload + face detection",
@@ -234,7 +280,7 @@ export const photoweave: Project = {
                   {
                     title: "Collage engine",
                     detail:
-                      "Layout algorithms, block packing, face crops, borders, shadows, text overlays, encoding",
+                      "Layout algorithms, template layouts, face crops, borders, shadows, text overlays, encoding",
                   },
                 ],
               },
@@ -243,7 +289,12 @@ export const photoweave: Project = {
                 nodes: [
                   {
                     title: "IndexedDB",
-                    detail: "Database photoweave-local, store projects, current project",
+                    detail: "Database photoweave-local (v1), store projects, key current",
+                  },
+                  {
+                    title: "Service worker",
+                    detail:
+                      "public/sw.js precaches the app shell and caches static runtime assets for offline use",
                   },
                   {
                     title: "Self-hosted MediaPipe",
@@ -261,7 +312,7 @@ export const photoweave: Project = {
               "Worker messages: main thread sends images/config/face boxes to the collage worker and receives progress events and the finished ImageBitmap.",
               "Fallback: when OffscreenCanvas or Worker creation is unavailable, the same generator runs on the main thread.",
               "Assets: the MediaPipe runtime, WASM loaders, and model are served from the same origin under /mediapipe — no third-party CDN.",
-              "Storage: photos and project state stay in IndexedDB or in user-downloaded JSON files; exported images are downloaded directly from the browser.",
+              "Offline: the service worker serves cached app-shell routes and static assets after the first visit; project photos stay in IndexedDB or user-downloaded JSON files.",
             ],
           },
         },
@@ -284,16 +335,20 @@ export const photoweave: Project = {
               body: "The rendering worker keeps the editor responsive during full-resolution exports and enables progress events and cancellation through AbortSignal. ImageBitmaps are copied rather than transferred because the preview still needs them. The main-thread fallback preserves compatibility when OffscreenCanvas is missing.",
             },
             {
+              title: "Eight layout algorithms behind a template layer",
+              body: "Templates are declarative presets composed on top of reusable packing algorithms (masonry, grid, scattered, centered, spiral, scrapbook, editorial, heart). That keeps the layout code small and testable while supporting social-media sizes, print sizes, and occasion presets without one-off rendering code per template.",
+            },
+            {
               title: "Self-hosted MediaPipe runtime and model",
-              body: "Serving the detector runtime, WASM loaders, and model from /mediapipe avoids third-party CDN requests and keeps the privacy claim complete. The cost is a larger static asset footprint and a WebGL requirement for face detection.",
+              body: "Serving the detector runtime, WASM loaders, and model from /mediapipe avoids third-party CDN requests and keeps the privacy claim complete. The cost is a larger static asset footprint and a WebGL requirement for face detection; the detector loads only on demand.",
             },
             {
               title: "One pipeline for previews and exports",
-              body: "Preview and export share the collage generator; previews simply cap the maximum edge at 500 px and encode WebP for speed, while exports render at full resolution. Sharing the code path keeps what users preview aligned with what they download.",
+              body: "Preview and export share the collage generator; previews simply cap the maximum edge at 500 px and encode WebP for speed, while exports render at the selected dimensions and DPI. Sharing the code path keeps what users preview aligned with what they download.",
             },
             {
-              title: "Local-only project persistence",
-              body: "IndexedDB gives one-click local saving and JSON project files give portable backups with embedded photos. This matches the privacy model but means storage is per-browser and must be cleared when photos are removed.",
+              title: "Local-only project persistence and offline shell",
+              body: "IndexedDB gives one-click local saving and JSON project files give portable backups with embedded photos; a service worker caches the app shell so the editor opens offline. This matches the privacy model but means storage is per-browser and must be cleared when photos are removed.",
             },
             {
               title: "Explicit ImageBitmap lifecycle",
@@ -311,10 +366,11 @@ export const photoweave: Project = {
         {
           type: "bullets",
           items: [
-            "Layouts live in src/lib/collage/layouts (masonry, grid, scattered, centered, spiral) and are unit-tested independently of the DOM.",
+            "Layouts live in src/lib/collage/layouts (masonry, grid, scattered, centered, spiral, scrapbook, editorial, heart) and are unit-tested independently of the DOM; template definitions and template layouts are tested separately.",
             "The worker bridge obtains face boxes on the main thread before dispatching to the worker, maps worker progress into a combined 0–100% scale, and rejects with an AbortError when cancelled.",
-            "Upload handling validates type, size, and count before decoding; text overlays, shadows, borders, and colour utilities are separate modules so the generator stays readable.",
-            "Keyboard shortcuts are centralised in src/lib/keyboard.ts with unit tests; deterministic template layouts and export filename sanitisation are also tested.",
+            "Upload handling validates type, size, and count before decoding; text overlays, shadows, borders, colour utilities, image transforms, and export options are separate modules so the generator stays readable.",
+            "Keyboard shortcuts are centralised in src/lib/keyboard.ts with unit tests; deterministic template layouts, project-store sanitisation, upload utilities, and export filename sanitisation are also tested.",
+            "The editor is progressively enhanced with a production service worker and dedicated /about, /privacy, and /terms routes, and CI runs Chromium, Firefox, and WebKit Playwright projects to catch OffscreenCanvas and createImageBitmap differences.",
           ],
         },
         {
@@ -342,6 +398,35 @@ if (!worker) {
 
 // Otherwise send images, config, and known face boxes to the worker;
 // resolve with the rendered ImageBitmap or reject on abort/error.`,
+        },
+        {
+          type: "images",
+          images: [
+            {
+              src: "/ss/photoweave-customize.webp",
+              alt: "PhotoWeave Customize step showing the Magazine collage preview with cream background, rounded white borders, spacing controls, background colour input, and style options.",
+              caption:
+                "Step 3 — Customize: the same collage after increasing spacing, changing the background to #F4EFE6, and adding rounded borders; every change re-renders through the worker preview pipeline.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: "/ss/photoweave-export.webp",
+              alt: "PhotoWeave Export step showing export presets for social media, phone wallpaper, A4 and A3 printing, 4×6 and 8×10 photos, custom dimensions, and the selected Social media 1080 × 1080 px preset.",
+              caption:
+                "Step 4 — Export: presets set exact output dimensions and DPI, with JPEG/PNG/WebP output, quality control, filename, and estimated file size.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: "/ss/photoweave-result.webp",
+              alt: "Final exported PhotoWeave collage: a 1080 by 1080 image with six photos arranged in the Magazine layout on a cream background with rounded white borders.",
+              caption:
+                "The actual 1080 × 1080 JPEG downloaded from the deployed app in the previous step — the full-resolution client-side export, not a mockup.",
+              width: 1080,
+              height: 1080,
+            },
+          ],
         },
       ],
     },
@@ -378,10 +463,28 @@ if (!worker) {
               "Small UI preferences only",
             ],
             [
+              "Service Worker Cache Storage",
+              "App shell routes and static runtime assets (JS, CSS, fonts, images, WASM, model files)",
+              "Offline fallback; API data is not cached because there is no API",
+            ],
+            [
               "Canvas / MediaPipe",
               "Decoded ImageBitmaps, cached face boxes, runtime and model files",
               "Cleaned up when photos leave state or history; MediaPipe assets self-hosted",
             ],
+          ],
+        },
+        {
+          type: "images",
+          images: [
+            {
+              src: "/ss/photoweave-privacy.webp",
+              alt: "PhotoWeave privacy section titled 'Your photos stay yours.' with badges for no photo uploads, no account required, and no photo history stored, beside an on-device workspace diagram.",
+              caption:
+                "Privacy is presented as part of the product: photos are decoded, cropped, and rendered inside the browser with no uploads or account.",
+              width: 1600,
+              height: 900,
+            },
           ],
         },
       ],
@@ -396,23 +499,23 @@ if (!worker) {
           cards: [
             {
               title: "Testing strategy",
-              body: "Eight Vitest unit test files cover export options, layout algorithms, the IndexedDB project store, template layouts and preferences, upload utilities, general collage utilities, and keyboard shortcuts. A Playwright spec exercises the collage workflow end to end.",
+              body: "Eight Vitest unit test files cover export options, layout algorithms, the IndexedDB project store, template layouts and preferences, upload utilities, general collage utilities, and keyboard shortcuts. Two Playwright specs exercise the collage workflow and robustness cases, with dedicated Chromium, Firefox, and WebKit projects in CI.",
             },
             {
               title: "Error handling",
-              body: "Worker errors and main-thread failures reject the render promise; AbortSignal cancels in-flight renders and terminates the worker; upload validation reports invalid files before decoding; stored configs are normalized with safe defaults.",
+              body: "Worker errors and main-thread failures reject the render promise; AbortSignal cancels in-flight renders and terminates the worker; upload validation reports invalid files before decoding; stored configs are normalized with safe defaults; error and not-found boundaries cover routes.",
             },
             {
               title: "Privacy",
-              body: "Photos are processed and stored locally; there are no uploads, analytics of image content, or server API routes. The MediaPipe runtime, WASM loaders, and model are self-hosted so face detection does not call a third-party CDN.",
+              body: "Photos are processed and stored locally; there are no uploads, analytics of image content, or server API routes. The MediaPipe runtime, WASM loaders, and model are self-hosted so face detection does not call a third-party CDN, and dedicated privacy and terms pages explain the local data model.",
             },
             {
               title: "Performance",
-              body: "Previews are capped at a 500 px edge and encoded as WebP; full-resolution rendering runs off the main thread when supported; progress events keep the UI informed; memory is managed by closing ImageBitmaps and evicting face boxes when photos are removed.",
+              body: "Previews are capped at a 500 px edge and encoded as WebP; full-resolution rendering runs off the main thread when supported; progress events keep the UI informed; memory is managed by closing ImageBitmaps and evicting face boxes when photos are removed; heavy editor steps after upload and crop load on demand.",
             },
             {
-              title: "Type and lint checks",
-              body: "The project uses TypeScript and runs lint plus typecheck via pnpm check. The README notes that next lint is deprecated in newer Next.js versions and scripts can be migrated to the ESLint CLI when upgrading.",
+              title: "Static checks & supply chain",
+              body: "TypeScript strict mode and ESLint run through pnpm check with the ESLint CLI; CI runs production dependency audit, lint/typecheck, unit tests, build, and cross-browser E2E tests, with CodeQL and Dependabot configured on the repository.",
             },
           ],
         },
@@ -426,8 +529,9 @@ if (!worker) {
         {
           type: "bullets",
           items: [
-            "Delivered a complete browser-only collage editor with five layout algorithms, face-aware cropping, text overlays, local project persistence (IndexedDB and JSON import/export), and full-resolution PNG/JPEG/WebP export — with no backend, database, or environment variables.",
-            "Verified that image processing, project persistence, and storage can be split into pure modules that unit tests exercise without a real browser DOM or network.",
+            "Delivered a complete browser-only collage editor with 25 templates across eight layout algorithms, face-aware cropping, borders, shadows, backgrounds, textures, text overlays, local project persistence (IndexedDB and JSON import/export), offline PWA support, and full-resolution PNG/JPEG/WebP export — with no backend, database, or environment variables.",
+            "Verified the output end to end in the deployed app: six sample photos were laid out, restyled, exported at 1080 × 1080 with the Social media preset, and downloaded entirely client-side.",
+            "Split image processing, rendering, project persistence, and keyboard handling into pure modules exercised by unit tests without a real browser DOM or network, and added cross-browser Playwright coverage for rendering APIs that differ between engines.",
           ],
         },
         {
@@ -439,7 +543,7 @@ if (!worker) {
             },
             {
               title: "What I would improve next",
-              body: "Add visual regression tests for rendered layouts, migrate the deprecated lint script to the ESLint CLI, add an automated accessibility audit for the editor controls, and explore an optional encrypted or self-hosted sync path while keeping local-only as the default.",
+              body: "Add visual regression tests for rendered layouts, add an automated accessibility audit for the editor controls, explore more face-detection edge cases (group photos, rotated images), and consider an optional encrypted or self-hosted sync path while keeping local-only as the default.",
             },
           ],
         },

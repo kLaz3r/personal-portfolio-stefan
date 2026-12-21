@@ -1,0 +1,63 @@
+---
+import Icon from "./Icon.astro";
+import type { Project } from "../data/projects";
+
+interface Props {
+  previous: Project | null;
+  next: Project | null;
+}
+
+const { previous, next } = Astro.props;
+---
+
+<nav
+  aria-label="Case study navigation"
+  class="mt-16 border-t border-brand-primary/30 pt-8"
+>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {
+      previous ? (
+        <a
+          href={`/projects/${previous.slug}`}
+          class="group card-surface flex flex-col gap-1 p-5 transition-colors hover:border-brand-primary"
+        >
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-text">
+            <Icon name="arrow-left" class="h-4 w-4" />
+            Previous case study
+          </span>
+          <span class="font-montserrat text-xl font-bold text-foreground group-hover:text-brand-text">
+            {previous.name}
+          </span>
+        </a>
+      ) : (
+        <div />
+      )
+    }
+    {
+      next ? (
+        <a
+          href={`/projects/${next.slug}`}
+          class="group card-surface flex flex-col gap-1 p-5 text-left transition-colors hover:border-brand-primary sm:text-right"
+        >
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-text sm:justify-end">
+            Next case study
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </span>
+          <span class="font-montserrat text-xl font-bold text-foreground group-hover:text-brand-text">
+            {next.name}
+          </span>
+        </a>
+      ) : (
+        <div />
+      )
+    }
+  </div>
+  <div class="mt-6 text-center">
+    <a
+      href="/#projects"
+      class="rounded-md font-montserrat text-sm font-semibold text-brand-text underline decoration-brand-primary/60 decoration-2 underline-offset-4 hover:decoration-brand-primary"
+    >
+      ← Back to all projects
+    </a>
+  </div>
+</nav>

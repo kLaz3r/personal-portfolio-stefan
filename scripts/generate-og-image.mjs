@@ -1,11 +1,24 @@
 // Generates public/og-image.png (1200x630) from code so social previews stay in sync.
 // Usage: node scripts/generate-og-image.mjs
-import React from "react";
-import { ImageResponse } from "next/og.js";
+import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
+import satori from "satori";
+import { Resvg, initWasm } from "@resvg/resvg-wasm";
 
-const h = React.createElement;
+const require = createRequire(import.meta.url);
+const h = (type, props, ...children) => ({
+  type,
+  props: {
+    ...props,
+    children:
+      children.length === 0
+        ? undefined
+        : children.length === 1
+          ? children[0]
+          : children,
+  },
+});
 
 const pills = [
   "Next.js",
@@ -108,12 +121,18 @@ const element = h(
   ),
   h(
     "div",
-    { style: { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" } },
+    {
+      style: {
+        display: "flex",
+        flexWrap: "wrap",
+        gap: 12,
+        alignItems: "center",
+      },
+    },
     ...pills.map((pill) =>
       h(
         "div",
         {
-          key: pill,
           style: {
             display: "flex",
             fontSize: 22,
@@ -131,8 +150,27 @@ const element = h(
   ),
 );
 
-const response = new ImageResponse(element, { width: 1200, height: 630 });
-const buffer = Buffer.from(await response.arrayBuffer());
+const fontPath = path.join(
+  process.cwd(),
+  "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2",
+);
+const montserrat = fs.readFileSync(fontPath);
+
+const svg = await satori(element, {
+  width: 1200,
+  height: 630,
+  fonts: [400, 600, 700, 800].map((weight) => ({
+    name: "Montserrat",
+    data: montserrat,
+    weight,
+    style: "normal",
+  })),
+});
+
+const resvgDir = path.dirname(require.resolve("@resvg/resvg-wasm"));
+const resvgWasm = fs.readFileSync(path.join(resvgDir, "index_bg.wasm"));
+await initWasm(resvgWasm);
+const png = new Resvg(svg).render().asPng();
 const outPath = path.join(process.cwd(), "public", "og-image.png");
-fs.writeFileSync(outPath, buffer);
-console.log(`Wrote ${outPath} (${buffer.length} bytes)`);
+fs.writeFileSync(outPath, png);
+console.log(`Wrote ${outPath} (${png.length} bytes)`);

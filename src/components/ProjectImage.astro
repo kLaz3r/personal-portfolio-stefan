@@ -1,0 +1,25 @@
+---
+import type { ImageAsset } from "../data/projects";
+
+interface Props {
+  image: ImageAsset;
+  sizes: string;
+  class?: string;
+  priority?: boolean;
+}
+
+const { image, sizes, class: className, priority = false } = Astro.props;
+---
+
+<img
+  src={image.src}
+  alt={image.alt}
+  width={image.width}
+  height={image.height}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : undefined}
+  decoding="async"
+  sizes={sizes}
+  class={className}
+  style="color: transparent"
+/>

@@ -1,0 +1,61 @@
+---
+import Icon from "./Icon.astro";
+import { profile } from "../data/profile";
+---
+
+<footer
+  class="no-print border-t border-brand-primary/40 bg-background px-6 py-8"
+>
+  <div
+    class="mx-auto flex w-full max-w-6xl flex-col-reverse items-center justify-between gap-6 md:flex-row"
+  >
+    <div
+      class="text-center font-montserrat text-sm text-text-secondary md:text-left"
+    >
+      <p>© {new Date().getFullYear()} Stefan Nasturas. All rights reserved.</p>
+      <p class="mt-1">Full-Stack Developer · Bacău, Romania</p>
+    </div>
+    <ul class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+      <li>
+        <a
+          href={profile.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-md px-2 py-1 font-montserrat text-sm font-semibold text-foreground transition-colors hover:text-brand-text"
+        >
+          <Icon name="github" class="h-5 w-5" />
+          GitHub
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href={profile.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-md px-2 py-1 font-montserrat text-sm font-semibold text-foreground transition-colors hover:text-brand-text"
+        >
+          <Icon name="linkedin" class="h-5 w-5" />
+          LinkedIn
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href={`mailto:${profile.email}`}
+          class="inline-flex items-center gap-2 rounded-md px-2 py-1 font-montserrat text-sm font-semibold text-foreground transition-colors hover:text-brand-text"
+        >
+          Email
+        </a>
+      </li>
+      <li>
+        <a
+          href="/resume"
+          class="inline-flex items-center gap-2 rounded-md px-2 py-1 font-montserrat text-sm font-semibold text-foreground transition-colors hover:text-brand-text"
+        >
+          Resume
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>

@@ -1,6 +1,6 @@
 # Owner Review — Facts, Links, and Open Questions
 
-Last reviewed: 2026-12-18. Everything shipped on the site was grounded in the current repository, public GitHub repositories under `kLaz3r`, project documentation, or the old repository/CV. The items below should be confirmed or supplied by Stefan before/after publishing.
+Last reviewed: 2026-12-20. Everything shipped on the site was grounded in the current repository, public GitHub repositories under `kLaz3r`, client project repositories and briefs, live-site verification, or the old repository/CV. The items below should be confirmed or supplied by Stefan before/after publishing.
 
 ## 1. Current CV / resume PDF
 
@@ -18,9 +18,10 @@ Last reviewed: 2026-12-18. Everything shipped on the site was grounded in the cu
 
 ## 3. Experience details
 
+- Shipped: **Freelance Web Developer — 2026**, with PrimaFresh (August – September 2026) and Logotip (December 2026) as paid client projects. Dates come from the client repositories' git history and the brief's paid-client status; no client outcomes, traffic figures, or conversion metrics are claimed.
 - Shipped: **Graphic Design & Desktop Publishing — period shown as "2 years"** (current About says "two years working in graphic design and desktop publishing"; no employer names or dates exist in the repo).
 - Shipped: **Independent Software Projects — 2023 – Present** (self-directed; based on public GitHub repositories from 2023 onward and project history).
-- **Action needed:** If the graphic design work was employment or freelance, provide employer/client names, exact dates, and location; if there were software internships/roles, provide role, company, dates, and outcomes. Also confirm the "Independent Software Projects" framing.
+- **Action needed:** Confirm the freelance role title, whether the project dates should be month-level on the CV, and the exact wording for the graphic design work (employment vs freelance, employer/client names, dates). The site's experience, resume page, and profile data all read from `src/data/profile.ts`.
 
 ## 4. Contact email and availability
 
@@ -30,30 +31,35 @@ Last reviewed: 2026-12-18. Everything shipped on the site was grounded in the cu
 
 ## 5. Roles and contributions on projects
 
-- Shipped role for all three case studies: **Full-stack developer** (PhotoWeave: "Full-stack developer (client architecture, UI, and rendering pipeline)").
-- All three repositories are under `github.com/kLaz3r`. The project docs do not state team size or collaborators.
-- **Action needed:** Confirm each project was solo/your own work (or clarify any team/contributor credits, coursework context, or employer ownership). In particular, confirm Forma (repository created 2026-12-17) and that Nuvtra/PhotoWeave dates shown (`2024 – Present`, `2025 – Present`) are appropriate.
+- Shipped roles: Forma "Full-stack developer — sole designer and developer", Nuvtra "Full-stack developer", PhotoWeave "Frontend engineer — architecture, UI, and rendering pipeline", Logotip/PrimaFresh "Freelance web developer" (scope described per project).
+- All five repositories are under `github.com/kLaz3r`. The three personal repositories are public; the two client repositories are private. Project docs do not state team size or collaborators.
+- **Action needed:** Confirm each personal project was solo work (or clarify contributor credits or coursework context). Confirm Forma (repository work dated 2026-12-17 onward) and Nuvtra/PhotoWeave dates shown (`2024 – Present`, `2025 – Present`) are appropriate, and confirm the freelance client dates (PrimaFresh Aug – Sep 2026; Logotip Dec 2026) match the CV.
 
 ## 6. Live demo links
 
-| Project | Shipped link | Verified 2026-12-18 | Notes |
+| Project | Shipped link | Verified 2026-12-20 | Notes |
 | --- | --- | --- | --- |
-| Forma | `https://forma-delta-six.vercel.app` | 200 | Web app loads; collaboration server/DB must be reachable for editing flows — test with a fresh account. |
-| Nuvtra | `https://nuvtra.vercel.app` | 200 | UI copy is Romanian; sign-in/demo account needed to inspect the feed. |
-| PhotoWeave | `https://photoweave.vercel.app` | 200 | No backend required. |
+| Forma | `https://forma-delta-six.vercel.app` | 200 | Guest board creation, collaboration server, PostgreSQL persistence, snapshots and two-browser live sync were exercised successfully on the deployed app. |
+| Nuvtra | `https://nuvtra.vercel.app` | 200 | Guest read-only feed works without an account; handle-based account creation (no email) unlocks posting, DMs, notifications and Creator Studio. Demo content (posts, comments, DMs) was created for screenshots. |
+| PhotoWeave | `https://photoweave.vercel.app` | 200 | No backend required; sample set, templates, customization, export and 1080×1080 JPEG download were exercised on the deployed app. |
+| Logotip Website | `https://logotip-website-astro.vercel.app/` | 200 | New Astro build verified on Vercel (sitemap 19 URLs, 1,230 redirects configured). `https://www.logotip.ro/` still serves the legacy WordPress site; DNS cutover is pending client sign-off. |
+| PrimaFresh Website | `https://primafresh.ro/` | 200 | Live site verified: 47 product pages, sitemap 55 URLs, search for `rosii` returns 3 products, B2B page and mobile views checked. |
 
 Repositories verified 200: `github.com/kLaz3r/forma`, `.../forma/blob/master/docs/architecture.md`, `github.com/kLaz3r/nuvtra`, `github.com/kLaz3r/photoweave` (note: the old portfolio's `github.com/photoweave/` link was a 404 and was corrected). LinkedIn (`linkedin.com/in/stefan-nasturas/`) is unchanged from the previous site; it returns HTTP 999 to automated bots, so check it manually while logged in.
 
+Client repositories `github.com/kLaz3r/logotip-website-astro` and `github.com/kLaz3r/primafresh-website` exist but return HTTP 404 publicly (private repositories), so the portfolio does not render source-code links for them; each client case study explains that the source is private. If either repository is made public later, add `repo` to `src/data/projects/logotip.ts` or `primafresh.ts` and remove its `sourceNote`.
+
 ## 7. Canonical domain / SEO
 
-- Shipped canonical site URL: `https://stefannasturas.vercel.app` (`NEXT_PUBLIC_SITE_URL` can override it).
-- Previous code referenced `https://stefan-nasturas.dev` (does not resolve as of 2026-12-18) and `stefannasturas.com` (did not resolve). If a custom domain is (or will be) attached, set `NEXT_PUBLIC_SITE_URL` in Vercel and redeploy so canonical URLs, sitemap, robots, and Open Graph URLs update.
+- Shipped canonical site URL: `https://stefannasturas.vercel.app` (`PUBLIC_SITE_URL` can override it; legacy `NEXT_PUBLIC_SITE_URL` is still accepted).
+- Previous code referenced `https://stefan-nasturas.dev` (does not resolve as of 2026-12-18) and `stefannasturas.com` (did not resolve). If a custom domain is (or will be) attached, set `PUBLIC_SITE_URL` in Vercel and redeploy so canonical URLs, sitemap, robots, and Open Graph URLs update.
 
 ## 8. Project-specific notes to review
 
-- **PhotoWeave:** The old portfolio tag "Python Backend" was inaccurate; the current repository is fully client-side (Next.js + MediaPipe + Web Worker), and the case study reflects that. Confirm the screenshots used (`/ss/photoweave-cover.jpg`, `/ss/nuvtra-signin.png` copied from repos; Forma cover is a custom SVG illustration explicitly marked as not a screenshot).
-- **Nuvtra:** The feed screenshot (`/ss/nuvtra-ss.png`) is from development and shows sample notifications; its caption says so. Confirm you are comfortable showing the Romanian UI and development screenshot.
-- **Forma benchmark:** The case study quotes figures from `forma/docs/performance.md` (Android 14 tablet, Node 26, 500 elements: move commit + replica propagation ~0.16 ms; full-state encode ~10.4 ms) with conditions stated. Confirm you want these included.
+- **PhotoWeave:** Case study updated to the current repository: eight layout algorithms, 25 templates, PWA/service worker offline shell, privacy/terms pages, cross-browser Playwright projects. All screenshots are genuine captures of the deployed app (`/ss/photoweave-*.webp`), including the actual exported 1080×1080 collage (`photoweave-result.webp`).
+- **Nuvtra:** Case study updated to the current repository: handle-based Better Auth accounts (synthetic internal email), read-only guest browsing, 57 route handlers, 19 tables/12 migrations, SSE notification change stream + polling, Vercel Cron scheduled publishing, PWA shell, and explicit known limitations. Screenshots are genuine captures of the deployed app with demo content created for this update (`/ss/nuvtra-*.webp`); the UI is Romanian and labelled as such.
+- **Forma:** Case study updated to the current repository: Vercel Function + Postgres LISTEN/NOTIFY relay collaboration server (with Docker alternative), guest boards and guest links, email invitations/outbox, comments, reusable components, OAuth/password reset/email verification, activity log, and 9 Playwright specs. Cover and in-case-study screenshots are genuine captures from a live two-collaborator guest board on the deployed app (`/ss/forma-*.webp`), replacing the old illustrative SVG cover. The old `forma-cover.svg` remains in `public/ss/` unused.
+- **Forma benchmark:** The case study quotes figures from `forma/docs/performance.md` (Android 14 tablet, Node 26, 500 elements: move commit + replica propagation ~0.16 ms; full-state encode ~10.4 ms; applying full state ~30 ms) with conditions stated. Confirm you want these included.
 - **Forma repo branch:** Docs links use `master` (the actual default branch), although the README/CI mention `main`. Keep in mind if the branch is renamed.
 - **Owner-supplied facts to verify:** "Two years in graphic design" background, "Bacău, Romania", languages (Romanian native, English full professional proficiency — from old CV), and the statement that the degree was recently completed.
 
@@ -61,7 +67,7 @@ Repositories verified 200: `github.com/kLaz3r/forma`, `.../forma/blob/master/doc
 
 - Removed from public navigation/IA and permanently redirected to `/`: `/graphics-gallery`, `/gallery`, `/business`, `/blog` (and subpaths). The old code is preserved in git history; all old public assets (`public/images`, `public/graphics-gallery`, `public/mockups`, etc.) remain untouched in the repository.
 - Removed unused scripts/data tied to those routes (`generate-image-array.py`, `scripts/generate-graphics-data.ts`, `src/data/photos.ts`, `src/data/graphics-projects.ts`, `BLOGGING_GUIDE.md`, old translation/context/blog/component files) from the working tree; they remain in git history.
-- Old `next.config.ts` predev/prebuild hooks that required `sharp` (unavailable on Termux) were removed; the old `og-image.jpg` is kept but replaced by `og-image.png` in metadata.
+- The Astro port removed the old `next.config.ts` predev/prebuild hooks that required `sharp` (unavailable on Termux); the old `og-image.jpg` is kept but replaced by `og-image.png` in metadata.
 
 ## 10. Language / localization
 

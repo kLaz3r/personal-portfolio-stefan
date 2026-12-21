@@ -1,0 +1,185 @@
+---
+import "../styles/globals.css";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import ScrollProgressBar from "../components/ScrollProgressBar.astro";
+import { SITE_URL, profile } from "../data/profile";
+
+type ImageMeta = {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: "website" | "article";
+  ogUrl?: string;
+  ogImage?: ImageMeta;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  twitterImage?: string;
+  robots?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogTitle = "Stefan Nasturas — Full-Stack Developer",
+  ogDescription = "Full-stack developer building web applications with Next.js, TypeScript, and PostgreSQL, and delivering paid client websites with Astro and Tailwind CSS.",
+  ogType = "website",
+  ogUrl = "/",
+  ogImage = {
+    url: "/og-image.png",
+    width: 1200,
+    height: 630,
+    alt: "Stefan Nasturas — Full-Stack Developer",
+  },
+  twitterTitle = "Stefan Nasturas — Full-Stack Developer",
+  twitterDescription = "Full-stack developer building web applications with Next.js, TypeScript, and PostgreSQL, and delivering paid client websites with Astro and Tailwind CSS.",
+  twitterImage = "/og-image.png",
+  robots = "index, follow",
+} = Astro.props;
+
+const baseUrl = SITE_URL.replace(/\/$/, "");
+const absolute = (path: string) => {
+  if (/^https?:\/\//.test(path)) return path;
+  if (!path || path === "/") return baseUrl;
+  return `${baseUrl}${path.startsWith("/") ? path : `/${path}`}`;
+};
+const canonicalUrl = absolute(canonical);
+const ogUrlAbsolute = absolute(ogUrl);
+const ogImageUrl = absolute(ogImage.url);
+const twitterImageUrl = absolute(twitterImage);
+const showSiteMeta = ogType === "website";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="apple-mobile-web-app-title" content="Stefan Nasturas" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#141414"
+      media="(prefers-color-scheme: dark)"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="author" href={SITE_URL} />
+    <meta name="author" content={profile.name} />
+    <link rel="manifest" href="/manifest.json" />
+    <meta
+      name="keywords"
+      content="Stefan Nasturas,full-stack developer,software engineer,React,Next.js,Astro,TypeScript,PostgreSQL,Drizzle ORM,Yjs,Node.js,portfolio,Romania"
+    />
+    <meta name="creator" content={profile.name} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={ogUrlAbsolute} />
+    {showSiteMeta && (
+      <Fragment>
+        <meta property="og:site_name" content="Stefan Nasturas" />
+        <meta property="og:locale" content="en_US" />
+      </Fragment>
+    )}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(ogImage.width)} />
+    <meta property="og:image:height" content={String(ogImage.height)} />
+    <meta property="og:image:alt" content={ogImage.alt} />
+    <meta property="og:type" content={ogType} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={twitterTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+    <meta name="twitter:image" content={twitterImageUrl} />
+    <link
+      rel="icon"
+      href="/favicon.ico"
+      type="image/x-icon"
+      sizes="48x48"
+    />
+    <link rel="icon" href="/icon0.svg" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/icon1.png" type="image/png" sizes="96x96" />
+    <link
+      rel="apple-touch-icon"
+      href="/apple-icon.png"
+      type="image/png"
+      sizes="180x180"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          const stored = window.localStorage.getItem("theme");
+          const mql = window.matchMedia("(prefers-color-scheme: dark)");
+          const theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : mql.matches
+                ? "dark"
+                : "light";
+          const root = document.documentElement;
+          root.classList.remove("light", "dark");
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+        } catch {
+          document.documentElement.classList.add("light");
+        }
+      })();
+    </script>
+    {/* Matomo analytics (existing site tracking) */}
+    <noscript>
+      <p>
+        <img
+          referrerpolicy="no-referrer-when-downgrade"
+          src="//matomo.stefann.duckdns.org/matomo.php?idsite=1&rec=1"
+          style="border: 0"
+          alt=""
+        />
+      </p>
+    </noscript>
+    {/* End Matomo */}
+    <slot name="head" />
+  </head>
+  <body class="font-sans antialiased">
+    <a
+      href="#main-content"
+      class="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brand-primary focus:px-4 focus:py-2 focus:font-montserrat focus:text-sm focus:font-bold focus:text-[#141414]"
+    >
+      Skip to main content
+    </a>
+    <ScrollProgressBar />
+    <Navbar />
+    <main id="main-content"><slot /></main>
+    <Footer />
+    <script is:inline>
+      const _paq = (window._paq = window._paq || []);
+      _paq.push(["trackPageView"]);
+      _paq.push(["enableLinkTracking"]);
+      (function () {
+        const u = "//matomo.stefann.duckdns.org/";
+        _paq.push(["setTrackerUrl", u + "matomo.php"]);
+        _paq.push(["setSiteId", "1"]);
+        const d = document,
+          g = d.createElement("script"),
+          s = d.getElementsByTagName("script")[0];
+        g.async = true;
+        g.src = u + "matomo.js";
+        s.parentNode.insertBefore(g, s);
+      })();
+    </script>
+  </body>
+</html>
